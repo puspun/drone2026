@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A beginner’s guide to flying drones in Japan, with a 3D flight simulator and rules from MLIT.">
+<meta name="description" content="Practice flying a drone near Mount Fuji in an interactive 3D simulator.">
 <title>Drone Field — Learn to Fly Drones in Japan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,6 @@
   --rose:#f5bad0;
   --rose-light:#fce2ec;
   --lavender:#eee3f8;
-  --peach:#ffe5d7;
   --line:#ead1df;
   --accent:#86365f;
   --shadow:0 9px 26px #6e345313;
@@ -48,11 +47,20 @@ nav{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 nav a{font-size:14px;font-weight:600;text-decoration:none}
 nav a:hover,.sources a:hover{color:var(--accent);text-decoration:underline}
 .official{border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap;background:var(--cream)}
-.hero-band{background:var(--rose-light);border-bottom:1px solid var(--line)}
-.hero{padding:36px 0 40px}
+.hero-band{background:linear-gradient(115deg,var(--rose-light),var(--paper));border-bottom:1px solid var(--line)}
+.hero{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:center;
+  gap:clamp(24px,5vw,72px);padding:clamp(32px,4.5vw,64px) 0;
+}
 .hero h1{font-size:clamp(36px,5vw,61px);line-height:1.12;letter-spacing:-.035em;margin:0 0 12px}
 .intro{max-width:53ch;margin:0 0 18px;color:var(--muted);font-size:17px}
-.actions{display:flex;gap:9px;flex-wrap:wrap}
+.hero-video{display:grid;gap:9px}
+.hero-video a{justify-self:end;color:var(--accent);font-size:14px;font-weight:600}
+.video-player{
+  display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:17px;
+  background:#271c29;box-shadow:0 12px 28px #783c6033;
+}
+.actions{display:flex}
 .button{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   border:1px solid var(--line);border-radius:999px;padding:10px 18px;
@@ -68,11 +76,7 @@ nav a:hover,.sources a:hover{color:var(--accent);text-decoration:underline}
 .metric+.metric{border-left:1px solid var(--line)}
 .metric strong{white-space:nowrap;font:700 clamp(20px,2.65vw,36px) "Space Grotesk",sans-serif;color:var(--accent);letter-spacing:-.035em}
 .metric span{font-size:13px;color:var(--muted);line-height:1.36}
-section.lesson{padding-top:40px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}
 h2{font-size:clamp(29px,4vw,44px);letter-spacing:-.027em;line-height:1.16;margin:0}
-h3{font-size:20px;line-height:1.35;margin:0 0 7px}
-.section-head p{margin:0;color:var(--muted);font-size:14px}
 section.practice{
   display:grid;grid-template-columns:minmax(0,.58fr) minmax(0,1.42fr);align-items:center;
   gap:clamp(20px,4vw,64px);margin-top:34px;padding:clamp(20px,3.4vw,44px);
@@ -105,26 +109,6 @@ section.practice{
 .touch button{min-width:34px;min-height:34px;touch-action:none}
 .touch button.active{background:var(--rose);border-color:#cd7ca2}
 .sim-help{padding:0 12px 9px;font-size:12px}
-.video-feature{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.35fr);align-items:center;
-  gap:clamp(18px,4vw,56px);margin-top:34px;padding:clamp(16px,3.4vw,44px);
-  border:1px solid var(--line);border-radius:26px;
-  background:linear-gradient(135deg,var(--rose-light),var(--cream) 58%);
-  box-shadow:var(--shadow);
-}
-.video-copy .button{margin-top:16px}
-.video-player{
-  display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:17px;
-  background:#271c29;box-shadow:0 12px 28px #783c6033;
-}
-.rule-grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{background:var(--cream);padding:21px;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
-.card p{margin:0;color:var(--muted)}
-.card a{color:var(--accent)}
-.card ul,.card ol{padding-inline-start:23px;margin:8px 0}
-.card li+li{margin-top:5px}
-.callout{margin:13px 0 0;padding:14px 18px;border:1px solid #efcfc7;border-radius:15px;background:var(--peach)}
-.callout p{margin:3px 0}
 .flight-progress progress{display:block;margin-top:6px;width:100%;height:6px;max-width:240px;border:0;border-radius:999px;overflow:hidden;appearance:none;background:#f3dce9;accent-color:#bb5c89}
 .flight-progress progress::-webkit-progress-bar{background:#f3dce9}
 .flight-progress progress::-webkit-progress-value{background:#bb5c89;border-radius:999px}
@@ -141,18 +125,12 @@ footer{margin-top:50px;padding:24px 0;background:var(--rose-light);border-top:1p
   .brand{font-size:21px}
   nav{gap:6px 13px}
   nav a{font-size:13px}
-  .hero{padding:24px 0 28px}
+  .hero{grid-template-columns:1fr;padding:24px 0 28px}
   .intro{font-size:16px}
   .metric{display:block;padding:9px 8px}
   .metric span{display:block;font-size:12px}
-  section.lesson{padding-top:35px}
   section.practice{grid-template-columns:1fr;gap:12px;margin-top:23px;padding:14px;border-radius:18px}
-  .video-feature{grid-template-columns:1fr;margin-top:23px;border-radius:18px}
-  .video-copy .button{margin-top:10px}
   .stage{height:clamp(285px,82vw,400px)}
-  .rule-grid{grid-template-columns:1fr}
-  .section-head{display:block}
-  .section-head p{margin-top:6px}
 }
 @media(max-width:440px){
   .touch{display:grid;grid-template-columns:1fr 1fr}
@@ -168,15 +146,21 @@ footer{margin-top:50px;padding:24px 0;background:var(--rose-light);border-top:1p
 <header id="top">
   <div class="wrap bar">
     <a href="#top" class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/><rect x="9" y="9" width="6" height="6" rx="2" fill="var(--rose)"/><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/></svg></span>Drone Field</a>
-    <nav aria-label="Main navigation"><a href="#video">Video</a><a href="#rules">Flight rules</a><a class="official" href="https://www.mlit.go.jp/en/koku/uas.html">MLIT ↗</a></nav>
+    <nav aria-label="Main navigation"><a href="#video">Video</a><a class="official" href="https://www.mlit.go.jp/en/koku/uas.html">MLIT ↗</a></nav>
   </div>
 </header>
 <main>
   <div class="hero-band">
     <div class="hero wrap">
-      <h1>Learn to fly a drone</h1>
-      <p class="intro">Practice in the 3D simulator and learn Japan’s drone flight rules.</p>
-      <div class="actions"><a class="button primary" href="#simulator">Start training</a><a class="button" href="#rules">Read the flight rules</a></div>
+      <div>
+        <h1>Learn to fly a drone</h1>
+        <p class="intro">Practice takeoff, hovering, and landing in the 3D simulator.</p>
+        <div class="actions"><a class="button primary" href="#simulator">Start training</a></div>
+      </div>
+      <section class="hero-video" id="video" aria-label="Drone video">
+        <iframe class="video-player" src="https://www.youtube.com/embed/7z5ZbdHCYqs" title="Drone video on YouTube" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        <a href="https://www.youtube.com/watch?v=7z5ZbdHCYqs">Watch on YouTube <span aria-hidden="true">↗</span></a>
+      </section>
     </div>
   </div>
   <div class="wrap lesson-content">
@@ -185,7 +169,7 @@ footer{margin-top:50px;padding:24px 0;background:var(--rose-light);border-top:1p
       <div class="metric"><strong>150 m</strong><span>Airspace is restricted from this height above ground or water.</span></div>
       <div class="metric"><strong>30 m</strong><span>Standard minimum distance from other people and their property.</span></div>
     </div>
-    <section class="lesson practice" aria-labelledby="practice-title">
+    <section class="practice" aria-labelledby="practice-title">
       <div class="practice-copy">
         <h2 id="practice-title">Practice before you fly</h2>
         <p>Explore the cherry blossoms at the foot of Mount Fuji, then return to land in the grassy clearing.</p>
@@ -211,32 +195,6 @@ footer{margin-top:50px;padding:24px 0;background:var(--rose-light);border-top:1p
         <p class="sim-help">The follow camera moves behind the drone and keeps the horizon level. Use Camera to switch views. Climb with W to cruise faster and clear ridges.</p>
         <noscript><p class="sim-foot">Enable JavaScript to use the flight simulator.</p></noscript>
       </section>
-    </section>
-    <section class="video-feature" id="video" aria-labelledby="video-title">
-      <div class="video-copy">
-        <h2 id="video-title">Drone video</h2>
-        <a class="button" href="https://www.youtube.com/watch?v=7z5ZbdHCYqs">Watch on YouTube <span aria-hidden="true">↗</span></a>
-      </div>
-      <iframe class="video-player" src="https://www.youtube.com/embed/7z5ZbdHCYqs" title="Drone video on YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-    </section>
-    <section class="lesson" id="rules">
-      <div class="section-head"><h2>Drone flight rules in Japan</h2><p>Based on guidance from Japan’s Ministry of Land, Infrastructure, Transport and Tourism (MLIT).</p></div>
-      <div class="rule-grid">
-        <article class="card">
-          <h3>Check where you plan to fly</h3>
-          <ul><li>Airspace around airports</li><li>Airspace at 150 meters or more above the ground or water</li><li>Airspace above officially mapped densely inhabited districts (DIDs)</li><li>Emergency airspace, where restrictions also apply to drones under 100 g</li></ul>
-          <p><a href="https://maps.gsi.go.jp/">Open the GSI map</a> to view airport and DID layers, and <a href="https://www.mlit.go.jp/koku/koku_tk10_000003.html">check emergency airspace notices</a> before each flight.</p>
-        </article>
-        <article class="card">
-          <h3>Check how you plan to fly</h3>
-          <ul><li>Fly during daylight and keep the drone in direct visual line of sight throughout the flight.</li><li>Stay at least 30 meters from other people and their property.</li><li>Avoid flying over events, carrying hazardous materials, or dropping objects from the drone.</li></ul>
-          <p><a href="https://www.mlit.go.jp/koku/permitapproval/en/">See when permission or approval is required ↗</a></p>
-        </article>
-      </div>
-      <div class="callout">
-        <p><strong>Restricted airspace or flight operations.</strong> You generally need advance permission or approval. Some flights qualify for exceptions under MLIT rules. Check which category applies before flying.</p>
-        <p><strong>Drones weighing 100 g or more, including the battery.</strong> Register the aircraft, display its registration number, and follow MLIT’s Remote ID requirements. Lighter drones are still subject to some airspace and altitude restrictions.</p>
-      </div>
     </section>
   </div>
 </main>
