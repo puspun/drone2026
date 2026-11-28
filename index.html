@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A beginner’s guide to flying drones in Japan, with a 3D flight simulator and rules from MLIT.">
+<title>Drone Field — Learn to Fly Drones in Japan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fff4f7;
+  --cream:#fffaf5;
+  --ink:#472d47;
+  --muted:#654e65;
+  --rose:#f5bad0;
+  --rose-light:#fce2ec;
+  --lavender:#eee3f8;
+  --peach:#ffe5d7;
+  --sage:#dcebd6;
+  --line:#ead1df;
+  --accent:#86365f;
+  --shadow:0 9px 26px #6e345313;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  background:var(--paper);
+  font:16px/1.66 "IBM Plex Sans",sans-serif;
+}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:default;opacity:.54}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+[id]{scroll-margin-top:20px}
+.wrap{width:min(1200px,calc(100% - 88px));margin-inline:auto}
+header{background:#fff0f5;border-bottom:1px solid var(--line)}
+.bar{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+  font:700 23px "Space Grotesk",sans-serif;letter-spacing:-.6px;
+}
+.mark{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--rose)}
+.mark svg{width:22px}
+nav{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+nav a{font-size:14px;font-weight:600;text-decoration:none}
+nav a:hover,.sources a:hover{color:var(--accent);text-decoration:underline}
+.official{border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap;background:var(--cream)}
+.hero-band{background:var(--rose-light);border-bottom:1px solid var(--line)}
+.hero{padding:36px 0 40px}
+.hero h1{font-size:clamp(36px,5vw,61px);line-height:1.12;letter-spacing:-.035em;margin:0 0 12px}
+.intro{max-width:53ch;margin:0 0 18px;color:var(--muted);font-size:17px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.button{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid var(--line);border-radius:999px;padding:10px 18px;
+  background:var(--cream);color:var(--ink);text-decoration:none;font-weight:700;
+}
+.primary{background:var(--rose);border-color:#eaa8c2;box-shadow:0 5px 15px #a8436b25}
+.button,button,.gallery a{transition:background-color .2s,box-shadow .2s,transform .2s}
+.button:hover,button:not(:disabled):hover{background:#f8cee0;box-shadow:0 4px 12px #8a3d651e}
+.button:active,button:not(:disabled):active{transform:translateY(1px)}
+.lesson-content{padding:20px 0 10px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:17px;background:#fff9f1;box-shadow:var(--shadow);overflow:hidden}
+.metric{padding:16px 20px;display:flex;align-items:center;gap:14px}
+.metric+.metric{border-left:1px solid var(--line)}
+.metric strong{white-space:nowrap;font:700 clamp(20px,2.65vw,36px) "Space Grotesk",sans-serif;color:var(--accent);letter-spacing:-.035em}
+.metric span{font-size:13px;color:var(--muted);line-height:1.36}
+section.lesson{padding-top:40px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}
+h2{font-size:clamp(29px,4vw,44px);letter-spacing:-.027em;line-height:1.16;margin:0}
+h3{font-size:20px;line-height:1.35;margin:0 0 7px}
+.section-head p{margin:0;color:var(--muted);font-size:14px}
+section.practice{
+  display:grid;grid-template-columns:minmax(0,.58fr) minmax(0,1.42fr);align-items:center;
+  gap:clamp(20px,4vw,64px);margin-top:34px;padding:clamp(20px,3.4vw,44px);
+  border:1px solid var(--line);border-radius:26px;
+  background:var(--lavender);
+  box-shadow:var(--shadow);
+}
+.practice-copy p{max-width:35ch;margin:12px 0;color:var(--muted)}
+.practice-copy a{font-weight:700;color:var(--accent)}
+.sim{min-width:0;overflow:hidden;background:var(--cream);border:1px solid #e7c9da;border-radius:19px;box-shadow:0 12px 28px #783c6020}
+.sim-head,.sim-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 13px}
+.sim-head{background:#fce7ee;font-weight:700}
+.sim button{border:1px solid #e8bfd3;border-radius:9px;color:var(--ink);background:#fff5f8;font-weight:700}
+.sim-head .view-toggle{flex:none;padding:4px 9px;font-size:12px}
+.stage{height:clamp(350px,35vw,492px);position:relative;isolation:isolate;background:#d9eace}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.telemetry{
+  position:absolute;z-index:1;top:9px;left:10px;padding:5px 8px;border-radius:8px;background:#fff5fbef;color:var(--ink);
+  font:600 12px/1.6 "Space Grotesk",sans-serif;pointer-events:none;
+}
+.telemetry span{display:block}
+.stage-message{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);width:78%;padding:10px;border-radius:9px;background:var(--cream);margin:0;text-align:center}
+.sim-foot{background:#fff3f7;flex-wrap:wrap;border-top:1px solid var(--line)}
+.status,.sim-help{margin:0;color:var(--muted);font-size:13px}
+.flight-progress{flex:1 1 195px}
+.flight-progress .check-progress{height:6px;max-width:240px}
+.sim-foot button{padding:4px 10px;font-size:13px}
+.sim-foot button:first-child{background:var(--rose)}
+.sim-foot button+button{margin-left:3px}
+.touch{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px solid var(--line)}
+.touch div{display:flex;gap:4px}
+.touch button{min-width:34px;min-height:34px;touch-action:none}
+.touch button.active{background:var(--rose);border-color:#cd7ca2}
+.sim-help{padding:0 12px 9px;font-size:12px}
+.grid,.rule-grid,.two{display:grid;gap:14px}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rule-grid,.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--cream);padding:21px;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.card p{margin:0;color:var(--muted)}
+.card a{color:var(--accent)}
+.card ul,.card ol{padding-inline-start:23px;margin:8px 0}
+.card li+li{margin-top:5px}
+.control-icon{display:grid;place-items:center;width:58px;height:58px;margin-bottom:13px;border-radius:18px;background:var(--rose-light);color:var(--accent)}
+.control-icon.yaw{background:var(--lavender);color:#654084}
+.control-icon.direction{background:var(--sage);color:#37563d}
+.control-icon svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+kbd{display:inline-block;border:1px solid #dbc2d5;border-radius:5px;padding:0 5px;background:#faf0f8;font:600 13px/1.5 "Space Grotesk",sans-serif}
+.gallery img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 53%}
+.callout{margin:13px 0 0;padding:14px 18px;border:1px solid #efcfc7;border-radius:15px;background:var(--peach)}
+.callout p{margin:3px 0}
+.stack{display:grid;gap:9px}
+.checklist{background:#fff9ef}
+.checklist label{display:flex;align-items:start;gap:9px}
+.checklist label+label{border-top:1px solid var(--line);padding-top:9px}
+.checklist input{accent-color:#ac507c;width:18px;height:18px;flex:none;margin-top:5px}
+.check-count{margin-top:13px!important}
+.check-progress{display:block;margin-top:6px;width:100%;height:10px;border:0;border-radius:999px;overflow:hidden;appearance:none;background:#f3dce9;accent-color:#bb5c89}
+.check-progress::-webkit-progress-bar{background:#f3dce9}
+.check-progress::-webkit-progress-value{background:#bb5c89;border-radius:999px}
+.check-progress::-moz-progress-bar{background:#bb5c89;border-radius:999px}
+details{background:#fff2f7;border:1px solid var(--line);border-radius:11px;padding:8px 11px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:7px 0 2px!important}
+.gallery a{display:block;overflow:hidden;border-radius:15px;border:1px solid var(--line);background:var(--cream);box-shadow:var(--shadow);font-weight:600;text-decoration:none}
+.gallery a:hover{transform:translateY(-2px);box-shadow:0 13px 25px #8a3d6526}
+.gallery img{height:auto;aspect-ratio:2/1}
+.gallery span{display:block;padding:7px 11px}
+footer{margin-top:50px;padding:24px 0;background:var(--rose-light);border-top:1px solid var(--line)}
+.sources{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px;color:var(--muted);font-size:14px}
+@media(max-width:1000px){
+  .wrap{width:calc(100% - 48px)}
+  .metric{padding:13px 12px;gap:8px}
+}
+@media(max-width:760px){
+  .wrap{width:calc(100% - 30px)}
+  .bar{flex-wrap:wrap;padding:10px 0;gap:7px}
+  .brand{font-size:21px}
+  nav{gap:6px 13px}
+  nav a{font-size:13px}
+  .hero{padding:24px 0 28px}
+  .intro{font-size:16px}
+  .metric{display:block;padding:9px 8px}
+  .metric span{display:block;font-size:12px}
+  section.lesson{padding-top:35px}
+  section.practice{grid-template-columns:1fr;gap:12px;margin-top:23px;padding:14px;border-radius:18px}
+  .stage{height:clamp(285px,82vw,400px)}
+  .grid:not(.gallery),.rule-grid,.two{grid-template-columns:1fr}
+  .section-head{display:block}
+  .section-head p{margin-top:6px}
+}
+@media(max-width:440px){
+  .touch{display:grid;grid-template-columns:1fr 1fr}
+  .touch button{min-width:24px;padding-inline:0;flex:1}
+  .gallery{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .button,button,.gallery a{transition:none}
+}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="wrap bar">
+    <a href="#top" class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/><rect x="9" y="9" width="6" height="6" rx="2" fill="var(--rose)"/><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/></svg></span>Drone Field</a>
+    <nav aria-label="Main navigation"><a href="#controls">Flight controls</a><a href="#rules">Flight rules</a><a href="#checklist">Checklist</a><a href="#gallery">Gallery</a><a class="official" href="https://www.mlit.go.jp/en/koku/uas.html">MLIT ↗</a></nav>
+  </div>
+</header>
+<main>
+  <div class="hero-band">
+    <div class="hero wrap">
+      <h1>Learn to fly a drone</h1>
+      <p class="intro">Practice in the 3D simulator and learn Japan’s drone flight rules.</p>
+      <div class="actions"><a class="button primary" href="#simulator">Start training</a><a class="button" href="#rules">Read the flight rules</a></div>
+    </div>
+  </div>
+  <div class="wrap lesson-content">
+    <div class="metrics" aria-label="Key flight rule thresholds">
+      <div class="metric"><strong>100 g</strong><span>Register drones weighing 100 g or more, including the battery.</span></div>
+      <div class="metric"><strong>150 m</strong><span>Airspace is restricted from this height above ground or water.</span></div>
+      <div class="metric"><strong>30 m</strong><span>Standard minimum distance from other people and their property.</span></div>
+    </div>
+    <section class="lesson practice" aria-labelledby="practice-title">
+      <div class="practice-copy">
+        <h2 id="practice-title">Practice before you fly</h2>
+        <p>Explore the cherry blossoms at the foot of Mount Fuji, then return to land in the grassy clearing.</p>
+        <p>Hover at 2 meters, then guide the drone back into the stone ring using the keyboard or touch controls.</p>
+        <a href="#controls">Learn the controls ↓</a>
+      </div>
+      <section class="sim" id="simulator" aria-labelledby="sim-title">
+        <div class="sim-head"><span id="sim-title">3D flight simulator · Mount Fuji</span><button class="view-toggle" id="view-toggle" type="button" title="Switch between follow, scenic, and close views" disabled>Camera: Follow</button></div>
+        <div class="stage" id="stage">
+          <div class="telemetry" aria-hidden="true"><span>ALT <b id="alt">0.0</b> m</span><span>HDG <b id="heading">000</b>°</span></div>
+          <p class="stage-message" id="stage-message" role="status">Loading the flight simulator…</p>
+        </div>
+        <div class="sim-foot">
+          <div class="flight-progress">
+            <p class="status" id="flight-status" role="status">Take off, hover at 2 m, and land inside the stone ring.</p>
+            <progress class="check-progress" id="flight-progress" value="0" max="3" aria-label="Flight training progress"></progress>
+          </div>
+          <div><button id="takeoff" type="button" disabled>Take off</button><button id="reset" type="button" disabled>Reset</button></div>
+        </div>
+        <div class="touch" aria-label="Simulator controls">
+          <div role="group" aria-label="Altitude and rotation"><button type="button" data-key="KeyW" aria-label="Climb (W)" disabled>W</button><button type="button" data-key="KeyS" aria-label="Descend (S)" disabled>S</button><button type="button" data-key="KeyA" aria-label="Turn left (A)" disabled>A</button><button type="button" data-key="KeyD" aria-label="Turn right (D)" disabled>D</button></div>
+          <div role="group" aria-label="Horizontal movement"><button type="button" data-key="ArrowUp" aria-label="Move forward" disabled>↑</button><button type="button" data-key="ArrowDown" aria-label="Move backward" disabled>↓</button><button type="button" data-key="ArrowLeft" aria-label="Move left" disabled>←</button><button type="button" data-key="ArrowRight" aria-label="Move right" disabled>→</button></div>
+        </div>
+        <p class="sim-help">The follow camera moves behind the drone and keeps the horizon level. Use Camera to switch views. Climb with W to cruise faster and clear ridges.</p>
+        <noscript><p class="sim-foot">Enable JavaScript to use the flight simulator.</p></noscript>
+      </section>
+    </section>
+    <section class="lesson" id="controls">
+      <div class="section-head"><h2>How to fly a drone</h2><p>These controls use Mode 2. Check which mode your own controller uses.</p></div>
+      <div class="grid">
+        <article class="card"><span class="control-icon altitude" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18m-4-14 4-4 4 4m-8 10 4 4 4-4"/></svg></span><h3>Left stick · Altitude</h3><p>Push up to climb or pull down to descend. In the simulator, use <kbd>W</kbd> or <kbd>S</kbd>.</p></article>
+        <article class="card"><span class="control-icon yaw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 10a7 7 0 1 0-3 7.7m3-12v4.6h-4.6"/></svg></span><h3>Left stick · Yaw</h3><p>Move the stick left or right to turn the drone. In the simulator, use <kbd>A</kbd> or <kbd>D</kbd>.</p></article>
+        <article class="card"><span class="control-icon direction" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3m12-6 3 3-3 3"/></svg></span><h3>Right stick · Pitch and roll</h3><p>Push forward or back to move along the drone’s heading (pitch). Move the stick sideways to slide left or right (roll). Use the arrow keys in the simulator.</p></article>
+      </div>
+      <p class="callout">Start with the drone facing away from you. Make small stick movements, practice hovering before moving around, and descend slowly onto a level surface. Follow your model’s manual for starting the motors, taking off, and landing.</p>
+    </section>
+    <section class="lesson" id="rules">
+      <div class="section-head"><h2>Drone flight rules in Japan</h2><p>Based on guidance from Japan’s Ministry of Land, Infrastructure, Transport and Tourism (MLIT).</p></div>
+      <div class="rule-grid">
+        <article class="card">
+          <h3>Check where you plan to fly</h3>
+          <ul><li>Airspace around airports</li><li>Airspace at 150 meters or more above the ground or water</li><li>Airspace above officially mapped densely inhabited districts (DIDs)</li><li>Emergency airspace, where restrictions also apply to drones under 100 g</li></ul>
+          <p><a href="https://maps.gsi.go.jp/">Open the GSI map</a> to view airport and DID layers, and <a href="https://www.mlit.go.jp/koku/koku_tk10_000003.html">check emergency airspace notices</a> before each flight.</p>
+        </article>
+        <article class="card">
+          <h3>Check how you plan to fly</h3>
+          <ul><li>Fly during daylight and keep the drone in direct visual line of sight throughout the flight.</li><li>Stay at least 30 meters from other people and their property.</li><li>Avoid flying over events, carrying hazardous materials, or dropping objects from the drone.</li></ul>
+          <p><a href="https://www.mlit.go.jp/koku/permitapproval/en/">See when permission or approval is required ↗</a></p>
+        </article>
+      </div>
+      <div class="callout">
+        <p><strong>Restricted airspace or flight operations.</strong> You generally need advance permission or approval. Some flights qualify for exceptions under MLIT rules. Check which category applies before flying.</p>
+        <p><strong>Drones weighing 100 g or more, including the battery.</strong> Register the aircraft, display its registration number, and follow MLIT’s Remote ID requirements. Lighter drones are still subject to some airspace and altitude restrictions.</p>
+      </div>
+    </section>
+    <section class="lesson" id="checklist">
+      <div class="section-head"><h2>Preflight checklist</h2></div>
+      <div class="two">
+        <div class="card checklist">
+          <h3>At the takeoff site</h3>
+          <div class="stack">
+            <label><input type="checkbox">Check airspace, emergency notices, and site rules for places such as parks or private property.</label>
+            <label><input type="checkbox">Check registration, Remote ID, and the documents required for this flight.</label>
+            <label><input type="checkbox">Check the weather, propellers, battery, and controller connection.</label>
+            <label><input type="checkbox">Choose a clear takeoff and landing area, keep away from people and obstacles, and give way to other aircraft.</label>
+            <label><input type="checkbox">Be ready to keep the drone in sight and fly free from the influence of alcohol or other impairing substances.</label>
+          </div>
+          <p class="check-count" role="status"><b id="checked">0</b> of 5 complete</p>
+          <progress class="check-progress" id="check-progress" value="0" max="5" aria-label="Preflight checklist progress"></progress>
+        </div>
+        <div class="card">
+          <h3>Common questions</h3>
+          <div class="stack">
+            <details><summary>Can I fly using the camera feed?</summary><p>Flying by screen or goggles alone without directly seeing the drone counts as flight beyond visual line of sight. Check the requirements for this type of flight first.</p></details>
+            <details><summary>When do I need to file a flight plan and keep a log?</summary><p>If your operation qualifies as a Specified Flight, submit your plan in advance through DIPS 2.0 and keep the required flight, daily inspection, and maintenance records. <a href="https://www.mlit.go.jp/koku/operation.html">See the MLIT procedure ↗</a></p></details>
+            <details><summary>What if there’s an accident or serious incident?</summary><p>Stop flying and assist injured people as needed. Report qualifying incidents to MLIT through DIPS 2.0, even if the flight did not require permission.</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="lesson" id="gallery">
+      <div class="section-head"><h2>Cherry blossom gallery</h2></div>
+      <div class="grid gallery">
+        <a data-field-view="panorama" href="output/imagegen/sakura-fuji.webp"><img data-field-view="panorama" src="output/imagegen/sakura-fuji.webp" width="1920" height="1024" alt="" loading="lazy" decoding="async"><span>Mount Fuji in spring</span></a>
+        <a data-field-view="river" href="output/imagegen/sakura-river.webp"><img data-field-view="river" src="output/imagegen/sakura-river.webp" width="1536" height="640" alt="" loading="lazy" decoding="async"><span>Riverside trail in bloom</span></a>
+        <a data-field-view="clearing" href="output/imagegen/sakura-preflight.webp"><img data-field-view="clearing" src="output/imagegen/sakura-preflight.webp" width="1280" height="640" alt="" loading="lazy" decoding="async"><span>Training drone among the blossoms</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <strong>Official Japanese resources</strong>
+    <div class="sources"><a href="https://www.mlit.go.jp/en/koku/uas.html">MLIT flight rules ↗</a><a href="https://www.mlit.go.jp/koku/drone/en/">Drone registration ↗</a><a href="https://www.ossportal.dips.mlit.go.jp/portal/top/?lang=en">DIPS 2.0 ↗</a><a href="https://maps.gsi.go.jp/">GSI maps ↗</a></div>
+  </div>
+</footer>
+<script>
+const checks = [...document.querySelectorAll('.checklist input')];
+function updateCheckCount() {
+  const done = checks.filter(box => box.checked).length;
+  document.querySelector('#checked').textContent = done;
+  document.querySelector('#check-progress').value = done;
+}
+checks.forEach(box => box.addEventListener('change', updateCheckCount));
+updateCheckCount();
+</script>
+<script type="module">
+const message = document.querySelector('#stage-message');
+try {
+  const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.183.2/build/three.module.js');
+  setupSimulator(THREE);
+  message.hidden = true;
+} catch (error) {
+  console.error(error);
+  message.textContent = 'The simulator couldn’t start. Check your internet connection and WebGL support.';
+}
+
+function setupSimulator(T) {
+  const simulator = document.querySelector('#simulator');
+  const stage = document.querySelector('#stage');
+  const status = document.querySelector('#flight-status');
+  const progress = document.querySelector('#flight-progress');
+  const altitude = document.querySelector('#alt');
+  const heading = document.querySelector('#heading');
+  const takeoff = document.querySelector('#takeoff');
+  const reset = document.querySelector('#reset');
+  const viewToggle = document.querySelector('#view-toggle');
+  const controls = [...simulator.querySelectorAll('[data-key]')];
+
+  const scene = new T.Scene();
+  const landscapeCamera = new T.PerspectiveCamera(45, 1, .1, 230);
+  const practiceCamera = new T.OrthographicCamera(-8, 8, 4, -4, .1, 230);
+  const followCamera = new T.PerspectiveCamera(55, 1, .1, 230);
+  const cameraViews = [
+    {name: 'Follow', camera: followCamera},
+    {name: 'Scenic', camera: landscapeCamera},
+    {name: 'Close', camera: practiceCamera}
+  ];
+  let cameraView = 0;
+  const cameraAnchor = new T.Vector3();
+  const followTarget = new T.Vector3(0, .24, 0);
+  let followHeading = 0;
+  let travelHeading = 0;
+  const renderer = new T.WebGLRenderer({antialias: true});
+  const pixelRatio = Math.min(devicePixelRatio, 1.6);
+  renderer.setPixelRatio(pixelRatio);
+  renderer.setClearColor('#e3edf8');
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFShadowMap;
+  renderer.domElement.setAttribute('aria-hidden', 'true');
+  stage.append(renderer.domElement);
+
+  scene.add(new T.HemisphereLight('#fff3fa', '#828f79', 1.72));
+  const sun = new T.DirectionalLight('#ffe7bf', 1.91);
+  sun.position.set(-21, 32, -16);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, {left: -19, right: 19, top: 19, bottom: -19, near: 1, far: 88});
+  sun.shadow.normalBias = .055;
+  sun.shadow.bias = -.00025;
+  scene.add(sun);
+
+  function mesh(parent, geometry, material, x, y, z) {
+    const item = new T.Mesh(geometry, material);
+    item.position.set(x, y, z);
+    parent.add(item);
+    return item;
+  }
+  const world = buildFujiWorld(T, scene, mesh);
+  const metal = color => new T.MeshStandardMaterial({color, metalness: .25, roughness: .48});
+  const shadow = mesh(scene, new T.CircleGeometry(1, 48), new T.MeshBasicMaterial({
+    color: '#564461', transparent: true, opacity: .48, depthWrite: false
+  }), 0, .028, 0);
+  shadow.rotation.x = -Math.PI / 2;
+  const drone = new T.Group();
+  scene.add(drone);
+  const body = new T.Group();
+  drone.add(body);
+  const shell = metal('#f3b5cf');
+  const frame = metal('#728c7b');
+  const ivory = metal('#fff1d9');
+  mesh(body, new T.BoxGeometry(1.04, .27, 1.44), frame, 0, 0, 0);
+  mesh(body, new T.BoxGeometry(.87, .14, 1.31), shell, 0, .17, 0);
+  mesh(body, new T.BoxGeometry(.15, .035, .53), ivory, 0, .25, -.31);
+  mesh(body, new T.BoxGeometry(.45, .29, .35), frame, 0, -.09, -.76);
+  mesh(body, new T.CylinderGeometry(.11, .11, .07, 20), metal('#c9e5de'), 0, -.08, -.95).rotation.x = Math.PI / 2;
+
+  const rotors = [];
+  for (const x of [-1, 1]) {
+    for (const z of [-1, 1]) {
+      const arm = mesh(body, new T.BoxGeometry(1.29, .14, .24), frame, x * .78, .01, z * .51);
+      arm.rotation.y = -x * z * .49;
+      const motorX = x * 1.32;
+      const motorZ = z * .78;
+      mesh(body, new T.CylinderGeometry(.21, .23, .24, 18), shell, motorX, .07, motorZ);
+      mesh(body, new T.CylinderGeometry(.19, .19, .075, 18), z < 0 ? ivory : frame, motorX, .22, motorZ);
+      mesh(body, new T.BoxGeometry(.13, .19, .16), frame, motorX, -.10, motorZ);
+      const rotor = new T.Group();
+      rotor.position.set(motorX, .29, motorZ);
+      rotor.rotation.y = x * z * .45;
+      body.add(rotor);
+      mesh(rotor, new T.BoxGeometry(1.09, .04, .105), frame, 0, 0, 0);
+      mesh(rotor, new T.BoxGeometry(.13, .042, .109), ivory, .48, 0, 0);
+      mesh(rotor, new T.BoxGeometry(.13, .042, .109), ivory, -.48, 0, 0);
+      rotors.push(rotor);
+    }
+  }
+
+  body.traverse(item => {
+    if (item.isMesh) item.castShadow = true;
+  });
+
+  const position = new T.Vector3();
+  let liftTarget = 2;
+  let sceneryTime = 0;
+  const keyboard = new Set();
+  const pointers = new Map();
+  const pulses = new Map();
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let yaw = 0;
+  let flying = false;
+  let lifting = false;
+  let hoverTime = 0;
+  let hovered = false;
+  let lastTime = performance.now();
+  const instruction = 'Take off, hover at 2 m, and land inside the stone ring.';
+  const clamp = T.MathUtils.clamp;
+
+  function pressed(code) {
+    return keyboard.has(code) || [...pointers.values()].includes(code) || (pulses.get(code) ?? 0) > performance.now();
+  }
+
+  function clearInput() {
+    keyboard.clear();
+    pointers.clear();
+    pulses.clear();
+  }
+
+  function startFlight() {
+    if (flying) return;
+    hovered = false;
+    hoverTime = 0;
+    progress.value = 0;
+    liftTarget = world.surface(position.x, position.z) + 2;
+    flying = lifting = true;
+    takeoff.disabled = true;
+    status.textContent = 'Climbing to 2 m.';
+  }
+
+  function restart() {
+    clearInput();
+    position.set(0, 0, 0);
+    cameraAnchor.set(0, 0, 0);
+    followTarget.set(0, .24, 0);
+    followHeading = travelHeading = 0;
+    yaw = 0;
+    flying = lifting = hovered = false;
+    hoverTime = 0;
+    body.rotation.set(0, 0, 0);
+    takeoff.disabled = false;
+    progress.value = 0;
+    status.textContent = instruction;
+  }
+
+  takeoff.addEventListener('click', () => {
+    simulator.focus({preventScroll: true});
+    startFlight();
+  });
+  reset.addEventListener('click', restart);
+  simulator.tabIndex = 0;
+  simulator.addEventListener('keydown', event => {
+    if (!controls.some(button => button.dataset.key === event.code) || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    keyboard.add(event.code);
+  });
+  window.addEventListener('keyup', event => keyboard.delete(event.code));
+  window.addEventListener('blur', clearInput);
+  simulator.addEventListener('focusout', event => {
+    if (!simulator.contains(event.relatedTarget)) clearInput();
+  });
+  for (const button of controls) {
+    const code = button.dataset.key;
+    button.addEventListener('pointerdown', event => {
+      if (event.button !== 0) return;
+      button.setPointerCapture(event.pointerId);
+      pointers.set(event.pointerId, code);
+    });
+    for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      button.addEventListener(event, pointer => pointers.delete(pointer.pointerId));
+    }
+    button.addEventListener('click', event => {
+      if (event.detail === 0) pulses.set(code, performance.now() + 180);
+    });
+    button.disabled = false;
+  }
+  viewToggle.addEventListener('click', () => {
+    cameraView = (cameraView + 1) % cameraViews.length;
+    viewToggle.textContent = `Camera: ${cameraViews[cameraView].name}`;
+  });
+  takeoff.disabled = reset.disabled = viewToggle.disabled = false;
+
+  function resize() {
+    const {clientWidth, clientHeight} = stage;
+    if (!clientWidth || !clientHeight) return;
+    const aspect = clientWidth / clientHeight;
+    followCamera.aspect = aspect;
+    followCamera.fov = T.MathUtils.lerp(69, 55, clamp((aspect - .75) / .70, 0, 1));
+    followCamera.updateProjectionMatrix();
+    landscapeCamera.aspect = aspect;
+    landscapeCamera.fov = T.MathUtils.lerp(59, 45, clamp((aspect - .74) / .60, 0, 1));
+    landscapeCamera.updateProjectionMatrix();
+    const halfHeight = Math.max(4, 6.8 / aspect);
+    practiceCamera.left = -halfHeight * aspect;
+    practiceCamera.right = halfHeight * aspect;
+    practiceCamera.top = halfHeight;
+    practiceCamera.bottom = -halfHeight;
+    practiceCamera.updateProjectionMatrix();
+    renderer.setSize(clientWidth, clientHeight, false);
+  }
+  world.animate(0);
+  captureFieldImages(T, scene, renderer, drone, pixelRatio);
+  new ResizeObserver(resize).observe(stage);
+  resize();
+  let stageVisible = true;
+  if (typeof IntersectionObserver === 'function') {
+    new IntersectionObserver(([entry]) => {
+      stageVisible = entry.isIntersecting;
+    }).observe(stage);
+  }
+
+  renderer.setAnimationLoop(time => {
+    const dt = clamp((time - lastTime) / 1000, 0, .04);
+    lastTime = time;
+    const vertical = Number(pressed('KeyW')) - Number(pressed('KeyS'));
+    const turn = Number(pressed('KeyA')) - Number(pressed('KeyD'));
+    const forward = Number(pressed('ArrowUp')) - Number(pressed('ArrowDown'));
+    const sideways = Number(pressed('ArrowRight')) - Number(pressed('ArrowLeft'));
+    let floor = world.surface(position.x, position.z);
+    if (lifting) {
+      position.y = Math.min(liftTarget, position.y + dt * 1.55);
+      if (position.y === liftTarget) {
+        lifting = false;
+        progress.value = 1;
+        status.textContent = 'Release the controls to hover for about 2 seconds.';
+      }
+    } else if (flying) {
+      yaw += turn * dt * 1.7;
+      const cruise = T.MathUtils.smoothstep(position.y - floor, 3, 11);
+      const speed = T.MathUtils.lerp(2.45, 8, cruise) * dt / Math.max(1, Math.hypot(forward, sideways));
+      const climbSpeed = T.MathUtils.lerp(1.6, 4.8, cruise);
+      const {minX, maxX, minZ, maxZ, ceiling} = world.bounds;
+      const nextX = clamp(position.x + (sideways * Math.cos(yaw) - forward * Math.sin(yaw)) * speed, minX, maxX);
+      const nextZ = clamp(position.z - (sideways * Math.sin(yaw) + forward * Math.cos(yaw)) * speed, minZ, maxZ);
+      const nextFloor = world.surface(nextX, nextZ);
+      const clearance = world.wet(nextX, nextZ) ? .45 : 0;
+      const nextY = clamp(position.y + vertical * dt * climbSpeed, floor, ceiling);
+      if (nextY >= nextFloor + clearance && !world.blocked(nextX, nextZ, nextY)) {
+        const dx = nextX - position.x;
+        const dz = nextZ - position.z;
+        if (Math.hypot(dx, dz) > .0001) travelHeading = Math.atan2(-dx, -dz);
+        position.x = nextX;
+        position.z = nextZ;
+        floor = nextFloor;
+      }
+      if (!world.blocked(position.x, position.z, nextY)) {
+        position.y = Math.max(nextY, floor + (world.wet(position.x, position.z) ? .45 : 0));
+      }
+      if (!hovered) {
+        const holding = Math.abs(position.y - floor - 2) <= .3 && !vertical && !turn && !forward && !sideways;
+        hoverTime = holding ? hoverTime + dt : 0;
+        if (hoverTime >= 2) {
+          hovered = true;
+          progress.value = 2;
+          status.textContent = 'Hover complete. Return to the stone ring, then hold S to land.';
+        }
+      }
+      if (position.y <= floor) {
+        flying = false;
+        takeoff.disabled = false;
+        const onPad = Math.hypot(position.x, position.z) <= .8;
+        if (hovered && onPad) progress.value = 3;
+        status.textContent = hovered && onPad ? 'Exercise complete! You hovered and landed inside the stone ring.' :
+          onPad ? 'Landed. Next time, hold a 2 m hover before landing.' : 'Landed outside the stone ring. Line up with its center before descending.';
+      }
+    }
+
+    const smoothing = Math.min(1, dt * 7);
+    body.rotation.x = T.MathUtils.lerp(body.rotation.x, flying && !lifting ? -forward * .18 : 0, smoothing);
+    body.rotation.z = T.MathUtils.lerp(body.rotation.z, flying && !lifting ? -sideways * .18 : 0, smoothing);
+    drone.position.set(position.x, position.y + .24, position.z);
+    drone.rotation.y = yaw;
+    const aboveGround = Math.max(0, position.y - floor);
+    shadow.position.set(position.x, floor + .045, position.z);
+    shadow.scale.setScalar(1 + aboveGround * .12);
+    shadow.material.opacity = world.wet(position.x, position.z) ? 0 : Math.max(0, .42 - aboveGround * .075);
+    if (flying && !reducedMotion.matches) rotors.forEach((rotor, index) => rotor.rotation.y += (index % 2 ? -1 : 1) * dt * 25);
+
+    if (stageVisible && !reducedMotion.matches) sceneryTime += dt;
+    if (stageVisible) world.animate(sceneryTime);
+    sun.position.x = -21 + 2.3 * Math.sin(sceneryTime * .14);
+    sun.intensity = 1.91 + .16 * Math.sin(sceneryTime * .38);
+
+    const follow = reducedMotion.matches ? 1 : Math.min(1, dt * 3.8);
+    cameraAnchor.x = T.MathUtils.lerp(cameraAnchor.x, position.x, follow);
+    cameraAnchor.y = T.MathUtils.lerp(cameraAnchor.y, Math.max(floor, position.y - 3.2), follow);
+    cameraAnchor.z = T.MathUtils.lerp(cameraAnchor.z, position.z, follow);
+    followTarget.lerp(drone.position, 1 - Math.exp(-dt * 4.5));
+    // Follow actual travel gradually. Aircraft yaw, pitch, and roll do not rotate the view.
+    if (!reducedMotion.matches) {
+      const difference = travelHeading - followHeading;
+      const turnToTravel = Math.atan2(Math.sin(difference), Math.cos(difference));
+      followHeading += clamp(turnToTravel * dt * 1.55, -.72 * dt, .72 * dt);
+    } else {
+      followHeading = 0;
+    }
+
+    const camera = cameraViews[cameraView].camera;
+    if (camera === followCamera) {
+      const behindX = Math.sin(followHeading);
+      const behindZ = Math.cos(followHeading);
+      camera.position.set(followTarget.x + behindX * 8.6, followTarget.y + 4.0, followTarget.z + behindZ * 8.6);
+      camera.position.y = Math.max(camera.position.y, world.surface(camera.position.x, camera.position.z) + 1.8);
+      camera.lookAt(followTarget.x, followTarget.y + .55, followTarget.z);
+    } else if (camera === practiceCamera) {
+      camera.position.set(cameraAnchor.x + 8, cameraAnchor.y + 7, cameraAnchor.z + 11);
+      camera.lookAt(cameraAnchor.x, cameraAnchor.y + 1.15, cameraAnchor.z);
+    } else if (camera === landscapeCamera) {
+      camera.position.set(cameraAnchor.x + 4.4, cameraAnchor.y + 6.65, cameraAnchor.z + 14.5);
+      camera.position.y = Math.max(camera.position.y, world.surface(camera.position.x, camera.position.z) + 2.3);
+      camera.lookAt(cameraAnchor.x, cameraAnchor.y + 3.8, cameraAnchor.z - 6);
+    }
+
+    const nextAltitude = aboveGround.toFixed(1);
+    const angle = ((Math.round(-yaw * 180 / Math.PI) % 360) + 360) % 360;
+    const nextHeading = String(angle).padStart(3, '0');
+    if (altitude.textContent !== nextAltitude) altitude.textContent = nextAltitude;
+    if (heading.textContent !== nextHeading) heading.textContent = nextHeading;
+    controls.forEach(button => button.classList.toggle('active', pressed(button.dataset.key)));
+    if (stageVisible) renderer.render(scene, camera);
+  });
+}
+
+function captureFieldImages(T, scene, renderer, drone, pixelRatio) {
+  const canvas = renderer.domElement;
+  if (typeof canvas.toBlob !== 'function') return;
+
+  const views = [
+    {name: 'panorama', size: [1280, 680], eye: [1, 10, 26], target: [-16, 7, -28], fov: 43},
+    {name: 'river', size: [1120, 500], eye: [18, 8.6, 2], target: [4.8, 4.8, -24], fov: 45},
+    {name: 'clearing', size: [960, 480], eye: [3.45, 1.73, 5.6], target: [0, .63, -.8], fov: 39}
+  ];
+  const camera = new T.PerspectiveCamera(43, 1, .1, 230);
+
+  try {
+    renderer.setPixelRatio(1);
+    for (const view of views) {
+      const [width, height] = view.size;
+      camera.aspect = width / height;
+      camera.fov = view.fov;
+      camera.updateProjectionMatrix();
+      camera.position.set(...view.eye);
+      camera.lookAt(...view.target);
+      drone.visible = view.name !== 'river';
+      if (view.name === 'panorama') {
+        drone.position.set(3, 7.2, -7);
+        drone.rotation.y = .8;
+      } else {
+        drone.position.set(0, .24, 0);
+        drone.rotation.y = 2.65;
+      }
+      renderer.setSize(width, height, false);
+      renderer.shadowMap.needsUpdate = true;
+      renderer.render(scene, camera);
+      canvas.toBlob(blob => {
+        if (!blob) return;
+        const imageUrl = URL.createObjectURL(blob);
+        for (const element of document.querySelectorAll(`[data-field-view="${view.name}"]`)) {
+          if (element.tagName === 'A') element.href = imageUrl;
+          else element.src = imageUrl;
+        }
+      }, 'image/webp', .86);
+    }
+  } catch (error) {
+    console.warn('Could not capture the simulator artwork.', error);
+  } finally {
+    drone.visible = true;
+    drone.position.set(0, .24, 0);
+    drone.rotation.y = 0;
+    renderer.shadowMap.needsUpdate = true;
+    renderer.setPixelRatio(pixelRatio);
+  }
+}
+
+function buildFujiWorld(T, scene, mesh) {
+  // A seeded layout keeps the clearing, river and obstacles in the same places.
+  let seed = 2849;
+  function random() {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  const smooth = T.MathUtils.smoothstep;
+  const riverX = z => 13 + 4.2 * Math.sin(z * .092) + 1.4 * Math.sin(z * .19);
+  const riverWidth = z => 2.3 + .45 * Math.cos(z * .085);
+  const ponds = [{x: -12, z: -10, rx: 4.6, rz: 3.15}, {x: 24, z: -20, rx: 5.3, rz: 3.6}];
+  const waterLevel = -.46;
+  const terrainWidth = 148;
+  const terrainDepth = 156;
+  const terrainCenterZ = -39;
+  const margin = 1.5;
+  const bounds = {
+    minX: -terrainWidth / 2 + margin, maxX: terrainWidth / 2 - margin,
+    minZ: terrainCenterZ - terrainDepth / 2 + margin, maxZ: terrainCenterZ + terrainDepth / 2 - margin,
+    ceiling: 52
+  };
+  const mountains = [];
+  const groundProbe = new T.Raycaster(new T.Vector3(), new T.Vector3(0, -1, 0));
+  const mountainHits = [];
+  let sampledX, sampledZ, sampledFloor;
+  const bridgeZ = -15;
+  const bridgeMin = riverX(bridgeZ) - 4.4;
+  const bridgeMax = riverX(bridgeZ) + 4.4;
+  const roadX = z => -2.55 + Math.sin(z * .15) * 1.15;
+  const onLane = (x, z) => (z > -39 && z < 5 && Math.abs(x - roadX(z)) < 1.2) ||
+    (x > -22 && x < 26 && Math.abs(z - bridgeZ) < 1.15);
+  const onBridge = (x, z) => x >= bridgeMin && x <= bridgeMax && Math.abs(z - bridgeZ) < .86;
+  const pondRadius = (x, z, pond) => Math.hypot((x - pond.x) / pond.rx, (z - pond.z) / pond.rz);
+  const wet = (x, z) => Math.abs(x - riverX(z)) < riverWidth(z) ||
+    ponds.some(pond => pondRadius(x, z, pond) < 1);
+  function height(x, z) {
+    const meadow = smooth(Math.hypot(x, z), 2.1, 14);
+    const folds = .77 + 1.5 * Math.sin(x * .11 + z * .046) ** 2 + 1.18 * Math.sin(z * .13 - x * .038);
+    const hill = (cx, cz, width, rise) => rise * Math.exp(-((x - cx) ** 2 + (z - cz) ** 2) / (width * width));
+    const ground = meadow * (folds + hill(-25, -18, 12, 5.8) + hill(33, -37, 15, 7.1) + hill(-42, -56, 20, 7.6));
+    let bank = smooth(Math.abs(x - riverX(z)) - riverWidth(z), -.55, 2.65);
+    for (const pond of ponds) bank = Math.min(bank, smooth(pondRadius(x, z, pond), .89, 1.62));
+    return T.MathUtils.lerp(-.92, ground, bank);
+  }
+  function bridgeHeight(x) {
+    const progress = (x - bridgeMin) / (bridgeMax - bridgeMin);
+    const nearBank = height(bridgeMin, bridgeZ);
+    const farBank = height(bridgeMax, bridgeZ);
+    return T.MathUtils.lerp(nearBank, farBank, progress) + .32 + Math.sin(Math.PI * progress) * .52;
+  }
+  function surface(x, z) {
+    if (x === sampledX && z === sampledZ) return sampledFloor;
+    let floor = onBridge(x, z) ? bridgeHeight(x) : height(x, z);
+    if (wet(x, z)) floor = Math.max(floor, waterLevel);
+    if (z < -48) {
+      // Sample the visible mountain meshes so the drone cannot fly through the slopes.
+      mountainHits.length = 0;
+      groundProbe.ray.origin.set(x, bounds.ceiling + 1, z);
+      groundProbe.intersectObjects(mountains, false, mountainHits);
+      if (mountainHits.length) floor = Math.max(floor, mountainHits[0].point.y);
+    }
+    sampledX = x;
+    sampledZ = z;
+    sampledFloor = floor;
+    return floor;
+  }
+  const paint = new T.Color();
+  const shades = ['#9eba75', '#7fa467', '#c4cf93'].map(color => new T.Color(color));
+  const bankColor = new T.Color('#dbc4a9');
+
+  function vertexMesh(geometry, colorize, x = 0, y = 0, z = 0) {
+    const vertices = geometry.attributes.position;
+    const colors = [];
+    for (let i = 0; i < vertices.count; i++) {
+      colorize(vertices, i, paint);
+      colors.push(paint.r, paint.g, paint.b);
+    }
+    geometry.setAttribute('color', new T.Float32BufferAttribute(colors, 3));
+    geometry.computeVertexNormals();
+    return mesh(scene, geometry, new T.MeshStandardMaterial({vertexColors: true, roughness: 1}), x, y, z);
+  }
+  const landGeometry = new T.PlaneGeometry(terrainWidth, terrainDepth, terrainWidth, terrainDepth);
+  landGeometry.rotateX(-Math.PI / 2);
+  const land = vertexMesh(landGeometry, (vertices, i, color) => {
+    const x = vertices.getX(i);
+    const z = vertices.getZ(i) + terrainCenterZ;
+    const y = height(x, z);
+    vertices.setY(i, y);
+    const dapple = .5 + .28 * Math.sin(x * .21 + Math.cos(z * .43)) * Math.sin(z * .18) + random() * .16;
+    color.copy(shades[0]).lerp(shades[1], dapple);
+    color.lerp(shades[2], .24 + .18 * Math.sin(x * .42 - z * .23));
+    color.lerp(bankColor, (1 - smooth(y, -.45, .24)) * .75);
+    if (Math.hypot(x, z) < 1.65) color.lerp(bankColor, .72 * (1 - smooth(Math.hypot(x, z), .6, 1.65)));
+  }, 0, 0, terrainCenterZ);
+  land.receiveShadow = true;
+
+  // Fuji and the distant ridgelines have real silhouettes, snow and radial gullies.
+  function peak(x, z, width, depth, rise, snow) {
+    const radial = 76;
+    const layers = 31;
+    const positions = [];
+    const indices = [];
+    const geometry = new T.BufferGeometry();
+    for (let ring = 0; ring <= layers; ring++) {
+      const radius = 1 - ring / layers * .915;
+      for (let j = 0; j < radial; j++) {
+        const angle = j / radial * 2 * Math.PI;
+        const ridge = Math.sin(angle * 11 + radius * 8) * .038 + Math.sin(angle * 5 - radius * 3) * .048;
+        const shoulder = (1 - radius) ** (snow ? 1.85 : 1.22);
+        const y = rise * (shoulder + ridge * Math.sin(Math.PI * radius));
+        const r = radius * (1 + ridge);
+        positions.push(Math.cos(angle) * r * width, y, Math.sin(angle) * r * depth);
+        if (ring < layers) {
+          const a = ring * radial + j;
+          const b = ring * radial + (j + 1) % radial;
+          indices.push(a, a + radial, b, b, a + radial, b + radial);
+        }
+      }
+    }
+    positions.push(0, rise * .846, 0);
+    for (let j = 0; j < radial; j++) indices.push(layers * radial + j, (layers + 1) * radial, layers * radial + (j + 1) % radial);
+    geometry.setIndex(indices);
+    geometry.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
+    const low = new T.Color(snow ? '#7885ab' : '#7c9f93');
+    const high = new T.Color(snow ? '#a3add0' : '#a8c0a4');
+    const ice = new T.Color('#fff3fc');
+    const mountain = vertexMesh(geometry, (vertices, i, color) => {
+      const altitude = vertices.getY(i) / rise;
+      const angle = Math.atan2(vertices.getZ(i), vertices.getX(i));
+      const rib = .5 + .5 * Math.sin(angle * 11 + altitude * 6);
+      color.copy(low).lerp(high, .16 + altitude * .48 + rib * .24);
+      if (snow) color.lerp(ice, smooth(altitude, .54 + rib * .12, .66 + rib * .10));
+    }, x, -.55, z);
+    mountain.updateMatrixWorld();
+    mountains.push(mountain);
+  }
+  peak(-21, -93, 37, 29, 35, true);
+  peak(-53, -73, 34, 22, 17, false);
+  peak(30, -91, 38, 22, 18, false);
+
+  const clock = {value: 0};
+  const water = new T.MeshPhongMaterial({
+    color: '#72bdcf', specular: '#eef9ff', shininess: 65, side: T.DoubleSide
+  });
+  water.onBeforeCompile = shader => {
+    shader.uniforms.valleyTime = clock;
+    shader.vertexShader = 'varying vec2 waterPoint;\n' + shader.vertexShader.replace(
+      '#include <begin_vertex>', '#include <begin_vertex>\nwaterPoint = (modelMatrix * vec4(position, 1.0)).xz;'
+    );
+    shader.fragmentShader = 'uniform float valleyTime; varying vec2 waterPoint;\n' + shader.fragmentShader.replace(
+      '#include <color_fragment>',
+      `#include <color_fragment>
+      float ripple = sin(waterPoint.y * 6.0 + waterPoint.x * 2.8 + valleyTime * 2.8);
+      float streak = sin(waterPoint.y * 1.8 - waterPoint.x * 3.7 + valleyTime);
+      diffuseColor.rgb *= 0.88 + 0.12 * ripple + 0.08 * streak;
+      diffuseColor.rgb += vec3(0.07, 0.10, 0.08) * smoothstep(0.72, 1.0, ripple * streak);`
+    );
+  };
+  const streamGeometry = new T.BufferGeometry();
+  const stream = [];
+  const triangles = [];
+  for (let j = 0; j <= 152; j++) {
+    const z = -114 + j;
+    const x = riverX(z);
+    const width = riverWidth(z) + .48;
+    stream.push(x - width, waterLevel, z, x + width, waterLevel, z);
+    const a = j * 2;
+    if (j < 152) triangles.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
+  }
+  streamGeometry.setAttribute('position', new T.Float32BufferAttribute(stream, 3));
+  streamGeometry.setIndex(triangles);
+  streamGeometry.computeVertexNormals();
+  mesh(scene, streamGeometry, water, 0, 0, 0);
+  for (const pond of ponds) {
+    const pool = mesh(scene, new T.CircleGeometry(1, 48), water, pond.x, waterLevel, pond.z);
+    pool.rotation.x = -Math.PI / 2;
+    pool.scale.set(pond.rx * 1.1, pond.rz * 1.1, 1);
+  }
+
+  const obstacles = [];
+  const bark = new T.MeshStandardMaterial({color: '#876570', roughness: 1});
+  const timber = new T.MeshStandardMaterial({color: '#8e667b', roughness: .95});
+  const soil = new T.MeshStandardMaterial({color: '#e0bcaa', roughness: 1});
+  const beam = new T.BoxGeometry(1, 1, 1);
+  const bridgeParts = [];
+
+  function bridgePart(x, y, z, w, h, d) {
+    const part = new T.Object3D();
+    part.position.set(x, y, z);
+    part.scale.set(w, h, d);
+    bridgeParts.push(part);
+    return part;
+  }
+
+  function lane(from, to, width, at) {
+    const geometry = new T.BufferGeometry();
+    const points = [];
+    const index = [];
+    const steps = Math.ceil((to - from) * 2);
+    for (let i = 0; i <= steps; i++) {
+      const t = T.MathUtils.lerp(from, to, i / steps);
+      for (const side of [-1, 1]) {
+        const [x, z] = at(t, width(t) * side);
+        points.push(x, height(x, z) + .055, z);
+      }
+      if (i < steps) {
+        const a = i * 2;
+        index.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
+      }
+    }
+    geometry.setAttribute('position', new T.Float32BufferAttribute(points, 3));
+    geometry.setIndex(index);
+    geometry.computeVertexNormals();
+    const path = mesh(scene, geometry, soil, 0, 0, 0);
+    path.material.side = T.DoubleSide;
+    path.receiveShadow = true;
+  }
+  lane(-39, 5, z => .86 + .13 * Math.sin(z * .29), (z, side) => [roadX(z) + side, z]);
+  lane(-22, bridgeMin, () => .82, (x, side) => [x, bridgeZ + side]);
+  lane(bridgeMax, 26, () => .82, (x, side) => [x, bridgeZ - side]);
+
+  for (let x = bridgeMin; x <= bridgeMax; x += .27) {
+    bridgePart(x, bridgeHeight(x) - .071, bridgeZ, .274, .13, 2.08);
+  }
+  for (const side of [-1, 1]) {
+    for (let i = 0; i <= 8; i++) {
+      const x = T.MathUtils.lerp(bridgeMin, bridgeMax, i / 8);
+      const z = bridgeZ + side * .96;
+      const y = bridgeHeight(x);
+      bridgePart(x, y + .37, z, .13, .81, .13);
+      if (i === 8) continue;
+      const next = T.MathUtils.lerp(bridgeMin, bridgeMax, (i + 1) / 8);
+      const dy = bridgeHeight(next) - y;
+      const rail = bridgePart((x + next) / 2, y + .68 + dy / 2, z, Math.hypot(next - x, dy) + .04, .12, .14);
+      rail.rotation.z = Math.atan2(dy, next - x);
+    }
+  }
+
+  // Bridge planks and rails share a draw call.
+  const bridge = new T.InstancedMesh(beam, timber, bridgeParts.length);
+  for (const [i, part] of bridgeParts.entries()) {
+    part.updateMatrix();
+    bridge.setMatrixAt(i, part.matrix);
+  }
+  bridge.castShadow = true;
+  bridge.receiveShadow = true;
+  scene.add(bridge);
+
+  const rock = new T.MeshStandardMaterial({color: '#b7a5a7', roughness: 1});
+  const stone = new T.DodecahedronGeometry(1, 0);
+  for (let i = 0; i < 12; i++) {
+    const a = i / 12 * Math.PI * 2 + random() * .1;
+    const radius = 1.6 + random() * .16;
+    const pebble = mesh(scene, stone, rock, Math.cos(a) * radius, .035, Math.sin(a) * radius);
+    pebble.scale.set(.15 + random() * .12, .11, .13 + random() * .11);
+    pebble.rotation.y = a;
+    pebble.castShadow = true;
+  }
+  for (let i = 0; i < 35; i++) {
+    const x = random() * 74 - 37;
+    const z = random() * 60 - 48;
+    if (wet(x, z) || onLane(x, z) || Math.hypot(x, z) < 4.5) continue;
+    const scale = .19 + random() * .65;
+    const boulder = mesh(scene, stone, rock, x, height(x, z) + scale * .3, z);
+    boulder.scale.set(scale * 1.24, scale * .70, scale);
+    boulder.rotation.set(random(), random() * 6, random() * .4);
+    boulder.castShadow = true;
+    obstacles.push({x, z, radius: scale + .65, top: boulder.position.y + scale * .75});
+  }
+
+  const greenery = ['#5d8d72', '#75a477', '#94b57f', '#adc38c', '#dc8fb1', '#f3adc9', '#ffd2df', '#9ab680', '#e7a3c3', '#f7c1db', '#ffe4ef'];
+  const colors = greenery.map(color => new T.Color(color));
+  const foliage = new T.MeshStandardMaterial({roughness: .92});
+  foliage.onBeforeCompile = shader => {
+    shader.uniforms.valleyTime = clock;
+    shader.vertexShader = 'uniform float valleyTime;\n' + shader.vertexShader.replace(
+      '#include <begin_vertex>',
+      `#include <begin_vertex>
+      #ifdef USE_INSTANCING
+        vec3 anchor = instanceMatrix[3].xyz;
+        float bend = sin(valleyTime * 1.68 + anchor.x * 0.27 + anchor.z * 0.21);
+        transformed.x += bend * 0.095 * (0.55 + position.y);
+        transformed.z += bend * 0.045;
+      #endif`
+    );
+  };
+  function plantMesh(geometry, material, placements, shadows) {
+    if (!placements.length) return;
+    const grove = new T.InstancedMesh(geometry, material, placements.length);
+    const dummy = new T.Object3D();
+    for (const [i, plant] of placements.entries()) {
+      dummy.position.set(plant.x, plant.y, plant.z);
+      dummy.scale.set(plant.sx, plant.sy, plant.sz);
+      dummy.rotation.y = plant.angle;
+      dummy.updateMatrix();
+      grove.setMatrixAt(i, dummy.matrix);
+      if (plant.color) grove.setColorAt(i, plant.color);
+    }
+    grove.castShadow = shadows;
+    grove.receiveShadow = true;
+    scene.add(grove);
+  }
+  function placement(x, y, z, sx, sy, sz, color) {
+    return {x, y, z, sx, sy, sz, color, angle: random() * Math.PI * 2};
+  }
+  const trunks = [];
+  const crowns = [];
+  const pineTiers = [];
+  const bamboo = [];
+  function tree(x, z, kind) {
+    if (wet(x, z) || onLane(x, z) || Math.hypot(x, z) < 5.4) return;
+    const y = height(x, z);
+    const size = .77 + random() * .73;
+    if (kind === 'bamboo') {
+      for (let i = 0; i < 5; i++) {
+        const bx = x + (random() - .5) * 1.2;
+        const bz = z + (random() - .5) * 1.2;
+        const by = height(bx, bz);
+        const h = size * (2.45 + random() * 1.9);
+        bamboo.push(placement(bx, by + h / 2, bz, .072, h, .072, colors[7]));
+        crowns.push(placement(bx, by + h * .86, bz, .65, .27, .32, colors[2]));
+        crowns.push(placement(bx + .23, by + h * .72, bz, .56, .22, .26, colors[3]));
+      }
+      obstacles.push({x, z, radius: 1.48, top: y + size * 4.5});
+    } else if (kind === 'sakura' || kind === 'pale-sakura') {
+      trunks.push(placement(x, y + size * .95, z, .19 * size, 1.9 * size, .19 * size));
+      const firstColor = kind === 'pale-sakura' ? 8 : 4;
+      for (let i = 0; i < 7; i++) {
+        const angle = i / 7 * Math.PI * 2;
+        crowns.push(placement(x + Math.cos(angle) * size * .73, y + size * (1.8 + random() * .65),
+          z + Math.sin(angle) * size * .66, size * .86, size * .62, size * .77, colors[firstColor + i % 3]));
+      }
+      obstacles.push({x, z, radius: size * 1.45 + .57, top: y + size * 3.1});
+    } else {
+      trunks.push(placement(x, y + size * 1.05, z, .14 * size, 2.1 * size, .14 * size));
+      for (let i = 0; i < 4; i++) {
+        const tier = size * (1.12 - i * .22);
+        pineTiers.push(placement(x + Math.sin(i * 2) * .14, y + size * (1.4 + i * .59), z,
+          tier, size * 1.18, tier, colors[i % 4]));
+      }
+      obstacles.push({x, z, radius: size * 1.1 + .65, top: y + size * 3.8});
+    }
+  }
+  for (const [x, z, kind] of [
+    [-4.3, 4.2, 'pale-sakura'], [3.9, -5.0, 'sakura'], [-4.8, -15.9, 'pale-sakura'],
+    [-6.3, 1.6, 'sakura'], [6.1, -3.3, 'pale-sakura'], [-6.4, -9.0, 'pale-sakura'],
+    [5.4, -12.5, 'sakura'], [-12, -8, 'sakura'], [-10.5, -17.8, 'pale-sakura'],
+    [3.1, -24.4, 'sakura'], [16.1, -18.1, 'sakura'], [-6.5, 5.2, 'pale-sakura']
+  ]) tree(x, z, kind);
+  for (let i = 0; i < 36; i++) tree(17 + random() * 16, -4 - random() * 33, 'bamboo');
+  for (let i = 0; i < 215; i++) {
+    const x = random() * 123 - 61.5;
+    const z = random() * 120 - 97;
+    if (Math.abs(x) > 9 || z < -19 || z > 13) {
+      const kind = i % 7 < 4 ? 'pine' : i % 7 < 6 ? 'sakura' : 'pale-sakura';
+      tree(x, z, kind);
+    }
+  }
+  const cylinder = new T.CylinderGeometry(.72, 1, 1, 7);
+  plantMesh(cylinder, bark, trunks, true);
+  plantMesh(cylinder, foliage, bamboo, false);
+  plantMesh(new T.IcosahedronGeometry(1, 1), foliage, crowns, true);
+  plantMesh(new T.ConeGeometry(1, 1, 9), foliage, pineTiers, true);
+
+  // Crossing blades read as brush strokes at a distance and bend in the breeze.
+  const blade = new T.BufferGeometry();
+  blade.setAttribute('position', new T.Float32BufferAttribute([
+    -.44, 0, 0, .44, 0, 0, .13, 1, 0,
+    0, 0, -.44, 0, 0, .44, 0, 1, .14,
+    -.23, 0, -.24, .28, 0, .24, -.16, .72, .12
+  ], 3));
+  blade.computeVertexNormals();
+  const grass = foliage.clone();
+  grass.side = T.DoubleSide;
+  grass.onBeforeCompile = foliage.onBeforeCompile;
+  const tufts = [];
+  for (let i = 0; i < 2750; i++) {
+    const x = random() * 90 - 45;
+    const z = random() * 85 - 55;
+    if (wet(x, z) || onLane(x, z) || Math.hypot(x, z) < 1.85) continue;
+    const size = .16 + random() * .34;
+    tufts.push(placement(x, height(x, z) - .035, z, size, size, size, colors[1 + i % 3]));
+  }
+  plantMesh(blade, grass, tufts, false);
+
+  const wildflowers = ['#f6d88d', '#f9bbd1', '#f5edf9', '#b9a8e0'].map(color => new T.Color(color));
+  const blooms = [];
+  for (let i = 0; i < 290; i++) {
+    const x = random() * 32 - 16;
+    const z = random() * 29 - 20;
+    if (wet(x, z) || onLane(x, z) || Math.hypot(x, z) < 2.1) continue;
+    const y = height(x, z);
+    const size = .055 + random() * .071;
+    blooms.push(placement(x, y + size * 1.7, z, size, size * .46, size, wildflowers[i % 4]));
+  }
+  plantMesh(new T.IcosahedronGeometry(1, 0), foliage, blooms, false);
+
+  scene.fog = new T.Fog('#e7e8f5', 48, 164);
+  const sky = new T.ShaderMaterial({
+    side: T.BackSide, depthWrite: false,
+    uniforms: {daylight: clock},
+    vertexShader: 'varying vec3 direction; void main() {direction = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0);}',
+    fragmentShader: `
+      varying vec3 direction;
+      uniform float daylight;
+      void main() {
+        vec3 ray = normalize(direction);
+        float horizon = smoothstep(-0.08, 0.57, ray.y);
+        vec3 color = mix(vec3(0.97,0.87,0.91), vec3(0.55,0.77,0.94), horizon);
+        vec3 sun = normalize(vec3(-0.38,0.35,-1.0));
+        float glow = pow(max(dot(ray,sun),0.0),11.0);
+        color += vec3(0.19,0.12,0.055) * glow * (0.92 + 0.08 * sin(daylight * 0.17));
+        gl_FragColor = vec4(color, 1.0);
+      }`
+  });
+  const dome = mesh(scene, new T.SphereGeometry(185, 36, 20), sky, 0, 0, 0);
+  dome.renderOrder = -10;
+
+  const vaporTexture = (() => {
+    const size = 64;
+    const data = new Uint8Array(size * size * 4);
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const i = (y * size + x) * 4;
+        const radius = Math.hypot((2 * x + 1) / size - 1, (2 * y + 1) / size - 1);
+        data[i] = data[i + 1] = data[i + 2] = 255;
+        data[i + 3] = Math.round(255 * (1 - smooth(radius, .04, .98)) ** 1.7);
+      }
+    }
+    const texture = new T.DataTexture(data, size, size);
+    texture.needsUpdate = true;
+    texture.magFilter = texture.minFilter = T.LinearFilter;
+    return texture;
+  })();
+  const vapors = [];
+  for (let i = 0; i < 31; i++) {
+    const cloud = i < 17;
+    const material = new T.SpriteMaterial({
+      map: vaporTexture, color: cloud ? (i % 3 === 0 ? '#f8d8e8' : '#fff9f6') : '#f3e4f3',
+      transparent: true, opacity: cloud ? .55 : .27, depthWrite: false, fog: false
+    });
+    const vapor = new T.Sprite(material);
+    const x = -62 + random() * 109;
+    const y = cloud ? 18 + random() * 14 : 3 + random() * 8;
+    const z = cloud ? -89 + random() * 23 : -69 + random() * 38;
+    vapor.position.set(x, y, z);
+    vapor.scale.set(cloud ? 11 + random() * 20 : 19 + random() * 24, cloud ? 2.4 + random() * 5 : 2.8 + random() * 4, 1);
+    scene.add(vapor);
+    vapors.push({vapor, x, phase: random() * 6.28, speed: cloud ? .24 : .14});
+  }
+
+  const petalGeometry = new T.BufferGeometry();
+  petalGeometry.setAttribute('position', new T.Float32BufferAttribute([
+    0, -.12, 0, -.056, -.03, 0, -.041, .046, .014, 0, .13, 0, .052, .029, .022, .058, -.044, 0
+  ], 3));
+  petalGeometry.setIndex([0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 5]);
+  petalGeometry.computeVertexNormals();
+  const petalMaterial = new T.MeshStandardMaterial({side: T.DoubleSide, roughness: .93});
+  const petalOrigins = [
+    [-6.3, 1.6], [6.1, -3.3], [-6.4, -9.0], [5.4, -12.5], [-10.5, -17.8], [3.1, -24.4]
+  ];
+  const petals = new T.InstancedMesh(petalGeometry, petalMaterial, 54);
+  const petalDummy = new T.Object3D();
+  const flutter = [];
+  petals.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  // Petals move within the village independently of their base geometry.
+  petals.frustumCulled = false;
+  for (let i = 0; i < petals.count; i++) {
+    const [x, z] = petalOrigins[i % petalOrigins.length];
+    const size = .68 + random() * .65;
+    flutter.push({x: x + random() * 2 - 1, z: z + random() * 2 - 1, size, phase: random(), speed: .11 + random() * .07});
+    petals.setColorAt(i, colors[8 + i % 3]);
+  }
+  scene.add(petals);
+
+  const birds = [];
+  const feather = new T.MeshBasicMaterial({color: '#6f6a85', side: T.DoubleSide});
+  const wingGeometry = new T.BufferGeometry();
+  wingGeometry.setAttribute('position', new T.Float32BufferAttribute([0, 0, .13, .72, .04, .18, .24, 0, -.14], 3));
+  for (let i = 0; i < 7; i++) {
+    const bird = new T.Group();
+    scene.add(bird);
+    const right = mesh(bird, wingGeometry, feather, 0, 0, 0);
+    const left = mesh(bird, wingGeometry, feather, 0, 0, 0);
+    left.scale.x = -1;
+    birds.push({bird, right, left, index: i});
+  }
+  function animate(time) {
+    clock.value = time;
+    for (const [i, petal] of flutter.entries()) {
+      const fall = (petal.phase + time * petal.speed) % 1;
+      const drift = Math.sin(time * 1.5 + i) * .4;
+      const x = petal.x + fall * 2.1 + drift;
+      const z = petal.z + fall * .7;
+      petalDummy.position.set(x, height(x, z) + .11 + (1 - fall) * 3.8, z);
+      petalDummy.rotation.set(time * 1.8 + i, drift * 2.7, time * .45 + i);
+      petalDummy.scale.setScalar(petal.size);
+      petalDummy.updateMatrix();
+      petals.setMatrixAt(i, petalDummy.matrix);
+    }
+    petals.instanceMatrix.needsUpdate = true;
+    for (const {vapor, x, phase, speed} of vapors) {
+      vapor.position.x = x + Math.sin(time * speed * .13 + phase) * 7;
+    }
+    for (const {bird, right, left, index} of birds) {
+      const angle = time * .19 - index * .071;
+      bird.position.set(3 + Math.cos(angle) * (22 + index * .55), 10.7 + Math.sin(angle * 2 + index * .33) * 1.55,
+        -34 + Math.sin(angle) * (13 + index * .48));
+      bird.rotation.y = Math.atan2(-Math.sin(angle) * 22, Math.cos(angle) * 13);
+      right.rotation.z = .36 * Math.sin(time * 6.4 + index * .72);
+      left.rotation.z = -right.rotation.z;
+    }
+  }
+  function blocked(x, z, y) {
+    return obstacles.some(obstacle => y < obstacle.top &&
+      (x - obstacle.x) ** 2 + (z - obstacle.z) ** 2 < obstacle.radius ** 2);
+  }
+  return {animate, bounds, surface, wet: (x, z) => wet(x, z) && !onBridge(x, z), blocked};
+}
+</script>
+</body>
+</html>
