@@ -60,7 +60,7 @@ nav a:hover,.sources a:hover{color:var(--accent);text-decoration:underline}
   background:var(--cream);color:var(--ink);text-decoration:none;font-weight:700;
 }
 .primary{background:var(--rose);border-color:#eaa8c2;box-shadow:0 5px 15px #a8436b25}
-.button,button,.gallery a{transition:background-color .2s,box-shadow .2s,transform .2s}
+.button,button{transition:background-color .2s,box-shadow .2s,transform .2s}
 .button:hover,button:not(:disabled):hover{background:#f8cee0;box-shadow:0 4px 12px #8a3d651e}
 .button:active,button:not(:disabled):active{transform:translateY(1px)}
 .lesson-content{padding:20px 0 10px}
@@ -99,7 +99,6 @@ section.practice{
 .sim-foot{background:#fff3f7;flex-wrap:wrap;border-top:1px solid var(--line)}
 .status,.sim-help{margin:0;color:var(--muted);font-size:13px}
 .flight-progress{flex:1 1 195px}
-.flight-progress .check-progress{height:6px;max-width:240px}
 .sim-foot button{padding:4px 10px;font-size:13px}
 .sim-foot button:first-child{background:var(--rose)}
 .sim-foot button+button{margin-left:3px}
@@ -108,9 +107,21 @@ section.practice{
 .touch button{min-width:34px;min-height:34px;touch-action:none}
 .touch button.active{background:var(--rose);border-color:#cd7ca2}
 .sim-help{padding:0 12px 9px;font-size:12px}
-.grid,.rule-grid,.two{display:grid;gap:14px}
+.video-feature{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.35fr);align-items:center;
+  gap:clamp(18px,4vw,56px);margin-top:34px;padding:clamp(16px,3.4vw,44px);
+  border:1px solid var(--line);border-radius:26px;
+  background:linear-gradient(135deg,var(--rose-light),var(--cream) 58%);
+  box-shadow:var(--shadow);
+}
+.video-copy .button{margin-top:16px}
+.video-player{
+  display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:17px;
+  background:#271c29;box-shadow:0 12px 28px #783c6033;
+}
+.grid,.rule-grid{display:grid;gap:14px}
 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.rule-grid,.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rule-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .card{background:var(--cream);padding:21px;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
 .card p{margin:0;color:var(--muted)}
 .card a{color:var(--accent)}
@@ -121,26 +132,17 @@ section.practice{
 .control-icon.direction{background:var(--sage);color:#37563d}
 .control-icon svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 kbd{display:inline-block;border:1px solid #dbc2d5;border-radius:5px;padding:0 5px;background:#faf0f8;font:600 13px/1.5 "Space Grotesk",sans-serif}
-.gallery img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 53%}
 .callout{margin:13px 0 0;padding:14px 18px;border:1px solid #efcfc7;border-radius:15px;background:var(--peach)}
 .callout p{margin:3px 0}
+.faq{margin-top:14px}
 .stack{display:grid;gap:9px}
-.checklist{background:#fff9ef}
-.checklist label{display:flex;align-items:start;gap:9px}
-.checklist label+label{border-top:1px solid var(--line);padding-top:9px}
-.checklist input{accent-color:#ac507c;width:18px;height:18px;flex:none;margin-top:5px}
-.check-count{margin-top:13px!important}
-.check-progress{display:block;margin-top:6px;width:100%;height:10px;border:0;border-radius:999px;overflow:hidden;appearance:none;background:#f3dce9;accent-color:#bb5c89}
-.check-progress::-webkit-progress-bar{background:#f3dce9}
-.check-progress::-webkit-progress-value{background:#bb5c89;border-radius:999px}
-.check-progress::-moz-progress-bar{background:#bb5c89;border-radius:999px}
+.flight-progress progress{display:block;margin-top:6px;width:100%;height:6px;max-width:240px;border:0;border-radius:999px;overflow:hidden;appearance:none;background:#f3dce9;accent-color:#bb5c89}
+.flight-progress progress::-webkit-progress-bar{background:#f3dce9}
+.flight-progress progress::-webkit-progress-value{background:#bb5c89;border-radius:999px}
+.flight-progress progress::-moz-progress-bar{background:#bb5c89;border-radius:999px}
 details{background:#fff2f7;border:1px solid var(--line);border-radius:11px;padding:8px 11px}
 summary{cursor:pointer;font-weight:600}
 details p{margin:7px 0 2px!important}
-.gallery a{display:block;overflow:hidden;border-radius:15px;border:1px solid var(--line);background:var(--cream);box-shadow:var(--shadow);font-weight:600;text-decoration:none}
-.gallery a:hover{transform:translateY(-2px);box-shadow:0 13px 25px #8a3d6526}
-.gallery img{height:auto;aspect-ratio:2/1}
-.gallery span{display:block;padding:7px 11px}
 footer{margin-top:50px;padding:24px 0;background:var(--rose-light);border-top:1px solid var(--line)}
 .sources{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px;color:var(--muted);font-size:14px}
 @media(max-width:1000px){
@@ -159,19 +161,20 @@ footer{margin-top:50px;padding:24px 0;background:var(--rose-light);border-top:1p
   .metric span{display:block;font-size:12px}
   section.lesson{padding-top:35px}
   section.practice{grid-template-columns:1fr;gap:12px;margin-top:23px;padding:14px;border-radius:18px}
+  .video-feature{grid-template-columns:1fr;margin-top:23px;border-radius:18px}
+  .video-copy .button{margin-top:10px}
   .stage{height:clamp(285px,82vw,400px)}
-  .grid:not(.gallery),.rule-grid,.two{grid-template-columns:1fr}
+  .grid,.rule-grid{grid-template-columns:1fr}
   .section-head{display:block}
   .section-head p{margin-top:6px}
 }
 @media(max-width:440px){
   .touch{display:grid;grid-template-columns:1fr 1fr}
   .touch button{min-width:24px;padding-inline:0;flex:1}
-  .gallery{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .button,button,.gallery a{transition:none}
+  .button,button{transition:none}
 }
 </style>
 </head>
@@ -179,7 +182,7 @@ footer{margin-top:50px;padding:24px 0;background:var(--rose-light);border-top:1p
 <header id="top">
   <div class="wrap bar">
     <a href="#top" class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/><rect x="9" y="9" width="6" height="6" rx="2" fill="var(--rose)"/><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/></svg></span>Drone Field</a>
-    <nav aria-label="Main navigation"><a href="#controls">Flight controls</a><a href="#rules">Flight rules</a><a href="#checklist">Checklist</a><a href="#gallery">Gallery</a><a class="official" href="https://www.mlit.go.jp/en/koku/uas.html">MLIT ↗</a></nav>
+    <nav aria-label="Main navigation"><a href="#video">Video</a><a href="#controls">Flight controls</a><a href="#rules">Flight rules</a><a class="official" href="https://www.mlit.go.jp/en/koku/uas.html">MLIT ↗</a></nav>
   </div>
 </header>
 <main>
@@ -212,7 +215,7 @@ footer{margin-top:50px;padding:24px 0;background:var(--rose-light);border-top:1p
         <div class="sim-foot">
           <div class="flight-progress">
             <p class="status" id="flight-status" role="status">Take off, hover at 2 m, and land inside the stone ring.</p>
-            <progress class="check-progress" id="flight-progress" value="0" max="3" aria-label="Flight training progress"></progress>
+            <progress id="flight-progress" value="0" max="3" aria-label="Flight training progress"></progress>
           </div>
           <div><button id="takeoff" type="button" disabled>Take off</button><button id="reset" type="button" disabled>Reset</button></div>
         </div>
@@ -223,6 +226,13 @@ footer{margin-top:50px;padding:24px 0;background:var(--rose-light);border-top:1p
         <p class="sim-help">The follow camera moves behind the drone and keeps the horizon level. Use Camera to switch views. Climb with W to cruise faster and clear ridges.</p>
         <noscript><p class="sim-foot">Enable JavaScript to use the flight simulator.</p></noscript>
       </section>
+    </section>
+    <section class="video-feature" id="video" aria-labelledby="video-title">
+      <div class="video-copy">
+        <h2 id="video-title">Drone video</h2>
+        <a class="button" href="https://www.youtube.com/watch?v=7z5ZbdHCYqs">Watch on YouTube <span aria-hidden="true">↗</span></a>
+      </div>
+      <iframe class="video-player" src="https://www.youtube.com/embed/7z5ZbdHCYqs" title="Drone video on YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
     </section>
     <section class="lesson" id="controls">
       <div class="section-head"><h2>How to fly a drone</h2><p>These controls use Mode 2. Check which mode your own controller uses.</p></div>
@@ -251,38 +261,13 @@ footer{margin-top:50px;padding:24px 0;background:var(--rose-light);border-top:1p
         <p><strong>Restricted airspace or flight operations.</strong> You generally need advance permission or approval. Some flights qualify for exceptions under MLIT rules. Check which category applies before flying.</p>
         <p><strong>Drones weighing 100 g or more, including the battery.</strong> Register the aircraft, display its registration number, and follow MLIT’s Remote ID requirements. Lighter drones are still subject to some airspace and altitude restrictions.</p>
       </div>
-    </section>
-    <section class="lesson" id="checklist">
-      <div class="section-head"><h2>Preflight checklist</h2></div>
-      <div class="two">
-        <div class="card checklist">
-          <h3>At the takeoff site</h3>
-          <div class="stack">
-            <label><input type="checkbox">Check airspace, emergency notices, and site rules for places such as parks or private property.</label>
-            <label><input type="checkbox">Check registration, Remote ID, and the documents required for this flight.</label>
-            <label><input type="checkbox">Check the weather, propellers, battery, and controller connection.</label>
-            <label><input type="checkbox">Choose a clear takeoff and landing area, keep away from people and obstacles, and give way to other aircraft.</label>
-            <label><input type="checkbox">Be ready to keep the drone in sight and fly free from the influence of alcohol or other impairing substances.</label>
-          </div>
-          <p class="check-count" role="status"><b id="checked">0</b> of 5 complete</p>
-          <progress class="check-progress" id="check-progress" value="0" max="5" aria-label="Preflight checklist progress"></progress>
+      <div class="card faq">
+        <h3>Common questions</h3>
+        <div class="stack">
+          <details><summary>Can I fly using the camera feed?</summary><p>Flying by screen or goggles alone without directly seeing the drone counts as flight beyond visual line of sight. Check the requirements for this type of flight first.</p></details>
+          <details><summary>When do I need to file a flight plan and keep a log?</summary><p>If your operation qualifies as a Specified Flight, submit your plan in advance through DIPS 2.0 and keep the required flight, daily inspection, and maintenance records. <a href="https://www.mlit.go.jp/koku/operation.html">See the MLIT procedure ↗</a></p></details>
+          <details><summary>What if there’s an accident or serious incident?</summary><p>Stop flying and assist injured people as needed. Report qualifying incidents to MLIT through DIPS 2.0, even if the flight did not require permission.</p></details>
         </div>
-        <div class="card">
-          <h3>Common questions</h3>
-          <div class="stack">
-            <details><summary>Can I fly using the camera feed?</summary><p>Flying by screen or goggles alone without directly seeing the drone counts as flight beyond visual line of sight. Check the requirements for this type of flight first.</p></details>
-            <details><summary>When do I need to file a flight plan and keep a log?</summary><p>If your operation qualifies as a Specified Flight, submit your plan in advance through DIPS 2.0 and keep the required flight, daily inspection, and maintenance records. <a href="https://www.mlit.go.jp/koku/operation.html">See the MLIT procedure ↗</a></p></details>
-            <details><summary>What if there’s an accident or serious incident?</summary><p>Stop flying and assist injured people as needed. Report qualifying incidents to MLIT through DIPS 2.0, even if the flight did not require permission.</p></details>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="lesson" id="gallery">
-      <div class="section-head"><h2>Cherry blossom gallery</h2></div>
-      <div class="grid gallery">
-        <a data-field-view="panorama" href="output/imagegen/sakura-fuji.webp"><img data-field-view="panorama" src="output/imagegen/sakura-fuji.webp" width="1920" height="1024" alt="" loading="lazy" decoding="async"><span>Mount Fuji in spring</span></a>
-        <a data-field-view="river" href="output/imagegen/sakura-river.webp"><img data-field-view="river" src="output/imagegen/sakura-river.webp" width="1536" height="640" alt="" loading="lazy" decoding="async"><span>Riverside trail in bloom</span></a>
-        <a data-field-view="clearing" href="output/imagegen/sakura-preflight.webp"><img data-field-view="clearing" src="output/imagegen/sakura-preflight.webp" width="1280" height="640" alt="" loading="lazy" decoding="async"><span>Training drone among the blossoms</span></a>
       </div>
     </section>
   </div>
@@ -293,16 +278,6 @@ footer{margin-top:50px;padding:24px 0;background:var(--rose-light);border-top:1p
     <div class="sources"><a href="https://www.mlit.go.jp/en/koku/uas.html">MLIT flight rules ↗</a><a href="https://www.mlit.go.jp/koku/drone/en/">Drone registration ↗</a><a href="https://www.ossportal.dips.mlit.go.jp/portal/top/?lang=en">DIPS 2.0 ↗</a><a href="https://maps.gsi.go.jp/">GSI maps ↗</a></div>
   </div>
 </footer>
-<script>
-const checks = [...document.querySelectorAll('.checklist input')];
-function updateCheckCount() {
-  const done = checks.filter(box => box.checked).length;
-  document.querySelector('#checked').textContent = done;
-  document.querySelector('#check-progress').value = done;
-}
-checks.forEach(box => box.addEventListener('change', updateCheckCount));
-updateCheckCount();
-</script>
 <script type="module">
 const message = document.querySelector('#stage-message');
 try {
@@ -341,8 +316,7 @@ function setupSimulator(T) {
   let followHeading = 0;
   let travelHeading = 0;
   const renderer = new T.WebGLRenderer({antialias: true});
-  const pixelRatio = Math.min(devicePixelRatio, 1.6);
-  renderer.setPixelRatio(pixelRatio);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
   renderer.setClearColor('#e3edf8');
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
@@ -517,7 +491,6 @@ function setupSimulator(T) {
     renderer.setSize(clientWidth, clientHeight, false);
   }
   world.animate(0);
-  captureFieldImages(T, scene, renderer, drone, pixelRatio);
   new ResizeObserver(resize).observe(stage);
   resize();
   let stageVisible = true;
@@ -637,57 +610,6 @@ function setupSimulator(T) {
     controls.forEach(button => button.classList.toggle('active', pressed(button.dataset.key)));
     if (stageVisible) renderer.render(scene, camera);
   });
-}
-
-function captureFieldImages(T, scene, renderer, drone, pixelRatio) {
-  const canvas = renderer.domElement;
-  if (typeof canvas.toBlob !== 'function') return;
-
-  const views = [
-    {name: 'panorama', size: [1280, 680], eye: [1, 10, 26], target: [-16, 7, -28], fov: 43},
-    {name: 'river', size: [1120, 500], eye: [18, 8.6, 2], target: [4.8, 4.8, -24], fov: 45},
-    {name: 'clearing', size: [960, 480], eye: [3.45, 1.73, 5.6], target: [0, .63, -.8], fov: 39}
-  ];
-  const camera = new T.PerspectiveCamera(43, 1, .1, 230);
-
-  try {
-    renderer.setPixelRatio(1);
-    for (const view of views) {
-      const [width, height] = view.size;
-      camera.aspect = width / height;
-      camera.fov = view.fov;
-      camera.updateProjectionMatrix();
-      camera.position.set(...view.eye);
-      camera.lookAt(...view.target);
-      drone.visible = view.name !== 'river';
-      if (view.name === 'panorama') {
-        drone.position.set(3, 7.2, -7);
-        drone.rotation.y = .8;
-      } else {
-        drone.position.set(0, .24, 0);
-        drone.rotation.y = 2.65;
-      }
-      renderer.setSize(width, height, false);
-      renderer.shadowMap.needsUpdate = true;
-      renderer.render(scene, camera);
-      canvas.toBlob(blob => {
-        if (!blob) return;
-        const imageUrl = URL.createObjectURL(blob);
-        for (const element of document.querySelectorAll(`[data-field-view="${view.name}"]`)) {
-          if (element.tagName === 'A') element.href = imageUrl;
-          else element.src = imageUrl;
-        }
-      }, 'image/webp', .86);
-    }
-  } catch (error) {
-    console.warn('Could not capture the simulator artwork.', error);
-  } finally {
-    drone.visible = true;
-    drone.position.set(0, .24, 0);
-    drone.rotation.y = 0;
-    renderer.shadowMap.needsUpdate = true;
-    renderer.setPixelRatio(pixelRatio);
-  }
 }
 
 function buildFujiWorld(T, scene, mesh) {
