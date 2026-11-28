@@ -85,6 +85,9 @@ section.practice{
   box-shadow:var(--shadow);
 }
 .practice-copy p{max-width:35ch;margin:12px 0;color:var(--muted)}
+.practice-steps{margin:14px 0 0;padding-inline-start:1.45em;color:var(--muted)}
+.practice-steps li+li{margin-top:8px}
+.practice-steps strong{color:var(--ink)}
 .sim{min-width:0;overflow:hidden;background:var(--cream);border:1px solid #e7c9da;border-radius:19px;box-shadow:0 12px 28px #783c6020}
 .sim-head,.sim-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 13px}
 .sim-head{background:#fce7ee;font-weight:700}
@@ -109,6 +112,21 @@ section.practice{
 .touch button{min-width:34px;min-height:34px;touch-action:none}
 .touch button.active{background:var(--rose);border-color:#cd7ca2}
 .sim-help{padding:0 12px 9px;font-size:12px}
+.lesson{margin-top:44px}
+.lesson h2{line-height:1.3;letter-spacing:normal}
+.lesson-intro{margin:8px 0 16px;color:var(--muted)}
+.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lesson-card,.lesson-note{padding:clamp(14px,2.2vw,24px);border:1px solid var(--line);border-radius:17px}
+.lesson-card{background:var(--cream);box-shadow:var(--shadow)}
+.lesson-card h3{margin:0 0 8px;font-size:20px;line-height:1.45}
+.lesson-card p,.lesson-note p{margin:0;color:var(--muted)}
+.lesson-card p+p,.lesson-card ul+p,.lesson-note p+p{margin-top:10px}
+.lesson-card ul{margin:0;padding-inline-start:1.35em;color:var(--muted)}
+.lesson-card li+li{margin-top:5px}
+.lesson a:not(.button){color:var(--accent);font-weight:600}
+.lesson-note{margin-top:14px;background:var(--lavender)}
+.lesson-note .button{margin-top:12px}
+kbd{display:inline-block;padding:0 5px;border:1px solid var(--line);border-radius:5px;background:var(--rose-light);color:var(--ink);font:600 14px/1.5 "Space Grotesk",sans-serif}
 .flight-progress progress{display:block;margin-top:6px;width:100%;height:6px;max-width:240px;border:0;border-radius:999px;overflow:hidden;appearance:none;background:#f3dce9;accent-color:#bb5c89}
 .flight-progress progress::-webkit-progress-bar{background:#f3dce9}
 .flight-progress progress::-webkit-progress-value{background:#bb5c89;border-radius:999px}
@@ -130,6 +148,8 @@ footer{margin-top:50px;padding:24px 0;background:var(--rose-light);border-top:1p
   .metric{display:block;padding:9px 8px}
   .metric span{display:block;font-size:12px}
   section.practice{grid-template-columns:1fr;gap:12px;margin-top:23px;padding:14px;border-radius:18px}
+  .lesson{margin-top:30px}
+  .lesson-grid{grid-template-columns:1fr}
   .stage{height:clamp(285px,82vw,400px)}
 }
 @media(max-width:440px){
@@ -146,7 +166,7 @@ footer{margin-top:50px;padding:24px 0;background:var(--rose-light);border-top:1p
 <header id="top">
   <div class="wrap bar">
     <a href="#top" class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/><rect x="9" y="9" width="6" height="6" rx="2" fill="var(--rose)"/><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/></svg></span>Drone Field</a>
-    <nav aria-label="Main navigation"><a href="#video">Video</a><a class="official" href="https://www.mlit.go.jp/en/koku/uas.html">MLIT ↗</a></nav>
+    <nav aria-label="Main navigation"><a href="#video">Video</a><a href="#controls">How to fly</a><a href="#rules">Japan flight rules</a><a class="official" href="https://www.mlit.go.jp/en/koku/uas.html">MLIT ↗</a></nav>
   </div>
 </header>
 <main>
@@ -154,8 +174,8 @@ footer{margin-top:50px;padding:24px 0;background:var(--rose-light);border-top:1p
     <div class="hero wrap">
       <div>
         <h1>Learn to fly a drone</h1>
-        <p class="intro">Practice takeoff, hovering, and landing in the 3D simulator.</p>
-        <div class="actions"><a class="button primary" href="#simulator">Start training</a></div>
+        <p class="intro">Try your first takeoff and landing in the 3D simulator. Learn the controls and what to check before flying in Japan.</p>
+        <div class="actions"><a class="button primary" href="#practice-title">Try the simulator</a></div>
       </div>
       <section class="hero-video" id="video" aria-label="Drone video">
         <iframe class="video-player" src="https://www.youtube.com/embed/7z5ZbdHCYqs" title="Drone video on YouTube" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
@@ -165,15 +185,19 @@ footer{margin-top:50px;padding:24px 0;background:var(--rose-light);border-top:1p
   </div>
   <div class="wrap lesson-content">
     <div class="metrics" aria-label="Key flight rule thresholds">
-      <div class="metric"><strong>100 g</strong><span>Register drones weighing 100 g or more, including the battery.</span></div>
-      <div class="metric"><strong>150 m</strong><span>Airspace is restricted from this height above ground or water.</span></div>
+      <div class="metric"><strong>100 g</strong><span>Register before flying outdoors if the drone and battery weigh this much or more.</span></div>
+      <div class="metric"><strong>150 m</strong><span>At or above this height from the ground or water, you usually need permission.</span></div>
       <div class="metric"><strong>30 m</strong><span>Standard minimum distance from other people and their property.</span></div>
     </div>
     <section class="practice" aria-labelledby="practice-title">
       <div class="practice-copy">
-        <h2 id="practice-title">Practice before you fly</h2>
-        <p>Explore the cherry blossoms at the foot of Mount Fuji, then return to land in the grassy clearing.</p>
-        <p>Hover at 2 meters, then guide the drone back into the stone ring using the keyboard or touch controls.</p>
+        <h2 id="practice-title">Your first flight</h2>
+        <p>Start with a short flight in the clearing at the foot of Mount Fuji.</p>
+        <ol class="practice-steps">
+          <li><strong>Take off.</strong> Select <b>Take off</b> to climb to 2 meters.</li>
+          <li><strong>Hover.</strong> Leave the controls alone for about two seconds to stay in place.</li>
+          <li><strong>Land.</strong> If you moved away, use the arrows to return to the center of the stone ring. Hold <kbd>S</kbd> until the drone touches down.</li>
+        </ol>
       </div>
       <section class="sim" id="simulator" aria-labelledby="sim-title">
         <div class="sim-head"><span id="sim-title">3D flight simulator · Mount Fuji</span><button class="view-toggle" id="view-toggle" type="button" title="Switch between follow, scenic, and close views" disabled>Camera: Follow</button></div>
@@ -192,9 +216,67 @@ footer{margin-top:50px;padding:24px 0;background:var(--rose-light);border-top:1p
           <div role="group" aria-label="Altitude and rotation"><button type="button" data-key="KeyW" aria-label="Climb (W)" disabled>W</button><button type="button" data-key="KeyS" aria-label="Descend (S)" disabled>S</button><button type="button" data-key="KeyA" aria-label="Turn left (A)" disabled>A</button><button type="button" data-key="KeyD" aria-label="Turn right (D)" disabled>D</button></div>
           <div role="group" aria-label="Horizontal movement"><button type="button" data-key="ArrowUp" aria-label="Move forward" disabled>↑</button><button type="button" data-key="ArrowDown" aria-label="Move backward" disabled>↓</button><button type="button" data-key="ArrowLeft" aria-label="Move left" disabled>←</button><button type="button" data-key="ArrowRight" aria-label="Move right" disabled>→</button></div>
         </div>
-        <p class="sim-help">The follow camera moves behind the drone and keeps the horizon level. Use Camera to switch views. Climb with W to cruise faster and clear ridges.</p>
+        <p class="sim-help">Use W to climb, S to descend, and A or D to turn. Use the arrows to move. You can use your keyboard or the buttons above. Select Camera to change the view.</p>
         <noscript><p class="sim-foot">Enable JavaScript to use the flight simulator.</p></noscript>
       </section>
+    </section>
+    <section class="lesson" id="controls" aria-labelledby="controls-title">
+      <h2 id="controls-title">How to fly a drone</h2>
+      <p class="lesson-intro">These are Mode 2 controls. Check your drone’s manual to find out which mode your controller uses.</p>
+      <div class="lesson-grid">
+        <article class="lesson-card">
+          <h3>Left stick · Go up, go down, or turn</h3>
+          <p><strong>Up or down</strong> changes your height. In the simulator, use <kbd>W</kbd> to go up and <kbd>S</kbd> to go down.</p>
+          <p><strong>Left or right</strong> turns the drone in place. Use <kbd>A</kbd> to turn left and <kbd>D</kbd> to turn right.</p>
+        </article>
+        <article class="lesson-card">
+          <h3>Right stick · Move around</h3>
+          <p><strong>Up or down</strong> moves the drone forward or backward. Forward is the direction the drone’s nose points. Use <kbd>↑</kbd> or <kbd>↓</kbd>.</p>
+          <p><strong>Left or right</strong> slides the drone sideways. Its nose keeps pointing the same way. Use <kbd>←</kbd> or <kbd>→</kbd>.</p>
+        </article>
+      </div>
+      <div class="lesson-note">
+        <p><strong>When you’re ready to fly outdoors</strong>, choose an open area where flying is allowed and the wind is light. Follow your manual to take off with the nose pointing away from you. Practice hovering, then move a little at a time. Land slowly on level ground.</p>
+        <a class="button" href="#simulator">Go to the simulator</a>
+      </div>
+      <p class="lesson-intro"><a href="https://www.mlit.go.jp/common/002010809.pdf" hreflang="ja">MLIT drone flight safety manual, fifth edition (Japanese PDF)</a></p>
+    </section>
+    <section class="lesson" id="rules" aria-labelledby="rules-title">
+      <h2 id="rules-title">Drone flight rules in Japan</h2>
+      <p class="lesson-intro">Start with your drone’s weight, where you plan to fly, and how you’ll fly. These rules come from Japan’s Ministry of Land, Infrastructure, Transport and Tourism (MLIT).</p>
+      <div class="lesson-grid">
+        <article class="lesson-card">
+          <h3>Weigh the drone with its battery</h3>
+          <p>If it weighs <strong>100 grams or more</strong>, register it before flying outdoors and put the registration number on the drone. Most registered drones also need <strong>Remote ID</strong>, which sends out the drone’s ID while it flies.</p>
+          <p>Emergency airspace rules also apply to drones under 100 grams.</p>
+          <p><a href="https://www.mlit.go.jp/koku/drone/en/">Registration and Remote ID exemptions</a> · <a href="https://www.mlit.go.jp/koku/content/001407133.pdf" hreflang="ja">Emergency airspace rules (Japanese PDF)</a></p>
+        </article>
+        <article class="lesson-card">
+          <h3>Check where you plan to fly</h3>
+          <ul>
+            <li>Check the map for restricted airspace around airports and over areas officially marked as densely inhabited districts (DIDs). Check current emergency airspace notices too.</li>
+            <li>Flying at <strong>150 meters or more above the ground or water</strong> usually needs permission.</li>
+            <li>Check the rules for your takeoff spot. Parks and other sites can have their own restrictions.</li>
+          </ul>
+          <p><a href="https://www.mlit.go.jp/koku/koku_fr10_000041.html" hreflang="ja">MLIT airspace restrictions (Japanese)</a> · <a href="https://www.ossportal.dips.mlit.go.jp/portal/top?lang=en">Maps and notices in DIPS 2.0</a></p>
+        </article>
+        <article class="lesson-card">
+          <h3>Follow the basic flight rules</h3>
+          <ul>
+            <li><strong>Fly between sunrise and sunset</strong> and keep the drone where you can see it with your own eyes.</li>
+            <li>Stay at least <strong>30 meters</strong> from people who aren’t part of the flight and from their property.</li>
+            <li>Don’t fly over events, carry hazardous materials, or drop objects from the drone. Give other aircraft room.</li>
+            <li>Check the drone and weather before takeoff. Stay grounded if you’re under the influence of alcohol or drugs.</li>
+          </ul>
+          <p><a href="https://www.mlit.go.jp/en/koku/content/001883935.pdf">MLIT safe flying guidelines (English PDF)</a></p>
+        </article>
+        <article class="lesson-card">
+          <h3>Know when to apply for permission</h3>
+          <p>Planning to fly at night, use only the camera feed to fly, or enter restricted airspace? You usually need permission or approval before takeoff.</p>
+          <p>Use MLIT’s guide to check the rules and exceptions for your flight. If you need to apply, use DIPS 2.0, Japan’s online drone portal.</p>
+          <p><a href="https://www.mlit.go.jp/koku/permitapproval/en/">Check requirements and apply for permission</a></p>
+        </article>
+      </div>
     </section>
   </div>
 </main>
